@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ملخص محاضرات البرمجة بلغة Java</title>
+<meta name="claude:search" content="موقع ملخصات دراسية بالعربية لسبع محاضرات في مادة البرمجة بلغة جافا مع تبويبات للتنقل بينهما. المحاضرة الأولى عن التفكير الحاسوبي والمنطق والخوارزميات وحل المشكلات، والثانية عن العتاد والذاكرة والمترجم وJava byte-code وأول برنامج Java وأنواع الأخطاء، والثالثة عن المتغيرات والأنواع الأولية والـ String وإدخال وإخراج Console والتعليقات، والرابعة عن التفرع if-else وswitch والتعبيرات البولية، والخامسة عن الحلقات while وdo-while وfor، والسادسة عن تعريف الـ methods والـ overloading، والسابعة عن الـ arrays (أحادية ومتعددة الأبعاد)، والثامنة عن التجزئة والتجريد والنمذجة (Decomposition, Abstraction, Modeling)، والتاسعة عن الأخطاء والاختبار والتنقيح (Bugs, Testing, Debugging).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f7f6;--sf:#fff;--tx:#12302f;--mu:#4d6967;--ac:#00646e;--gd:#a98a4a;--bd:#cddcda;--cd:#e6efed;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1c1c;--sf:#152a2a;--tx:#e3efed;--mu:#9bb5b2;--ac:#5cc4cc;--gd:#d4b36a;--bd:#284241;--cd:#1c3535}}
+:root[data-theme="dark"]{--bg:#0d1c1c;--sf:#152a2a;--tx:#e3efed;--mu:#9bb5b2;--ac:#5cc4cc;--gd:#d4b36a;--bd:#284241;--cd:#1c3535}
+html{scroll-padding-top:110px;height:auto}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9;font-size:16px}
+header{padding:36px 20px 24px;border-bottom:3px solid var(--gd);background:var(--ac);color:#fff}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.9}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--sf);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;z-index:5}
+nav a{white-space:nowrap;color:var(--ac);text-decoration:none;padding:4px 12px;border-radius:6px;font-size:.9rem;font-weight:600}
+nav a:hover,nav a:focus-visible{background:var(--cd);outline:none}
+main{max-width:820px;margin:0 auto;padding:12px 16px 60px}
+section{margin-top:34px}
+h2{font-size:1.4rem;color:var(--ac);border-right:5px solid var(--gd);padding-right:12px;margin:0 0 12px}
+h3{font-size:1.1rem;margin:22px 0 6px}
+p,li{max-width:70ch}
+ul,ol{padding-right:22px}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin:12px 0}
+.key{background:var(--cd);border-right:4px solid var(--ac);padding:10px 14px;border-radius:6px;margin:12px 0}
+pre{direction:ltr;text-align:left;background:var(--cd);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:10px 0;line-height:1.6;font-size:.9rem}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;background:var(--sf);font-size:.92rem}
+th,td{border:1px solid var(--bd);padding:6px 10px;text-align:center}
+th{background:var(--ac);color:#fff}
+td.l,th.l{direction:ltr}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--sf);border-bottom:1px solid var(--bd)}
+.bar nav{position:static;border:0;border-top:1px solid var(--bd)}
+.bar nav[hidden],.lec[hidden]{display:none}
+.tabs{display:flex}
+.tabs button{flex:1;font:inherit;font-weight:700;padding:10px;border:0;background:transparent;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--ac);border-bottom-color:var(--gd)}
+.tabs button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+code{background:var(--cd);padding:1px 6px;border-radius:4px;font-size:.88rem}
+.tabs{overflow-x:auto}
+.tabs button{flex:1 0 auto;padding:10px 12px;font-size:.85rem;white-space:nowrap;font-family:inherit}
+footer{text-align:center;color:var(--mu);padding:20px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><h1>ملخص محاضرات Computer Programming in Java</h1><p id="sub">المحاضرة الأولى: Computational Thinking</p></header>
+<div class="bar">
+<div class="tabs" role="tablist"><button data-lec="l1" role="tab">المحاضرة الأولى</button><button data-lec="l2" role="tab">المحاضرة الثانية</button><button data-lec="l3" role="tab">المحاضرة الثالثة</button><button data-lec="l4" role="tab">المحاضرة الرابعة</button><button data-lec="l5" role="tab">المحاضرة الخامسة</button><button data-lec="l6" role="tab">المحاضرة السادسة</button><button data-lec="l7" role="tab">المحاضرة السابعة</button><button data-lec="l8" role="tab">المحاضرة الثامنة</button><button data-lec="l9" role="tab">المحاضرة التاسعة</button></div>
+<nav data-for="l1"><a href="#l1" data-go="ct">التفكير الحاسوبي</a><a href="#l1" data-go="logic">التفكير المنطقي</a><a href="#l1" data-go="algo">التفكير الخوارزمي</a><a href="#l1" data-go="faulty">الافتراضات الخاطئة</a><a href="#l1" data-go="solve">حل المشكلات</a><a href="#l1" data-go="patterns">الأنماط والتعميم</a></nav><nav data-for="l3" hidden><a href="#l3" data-go="l3-vars">المتغيرات والأنواع</a><a href="#l3" data-go="l3-assign">الإسناد والإدخال والثوابت</a><a href="#l3" data-go="l3-arith">العمليات الحسابية</a><a href="#l3" data-go="l3-string">String والمحارف</a><a href="#l3" data-go="l3-io">إدخال وإخراج Console</a><a href="#l3" data-go="l3-style">التوثيق والأسلوب</a></nav><nav data-for="l4" hidden><a href="#l4" data-go="l4-if">if-else</a><a href="#l4" data-go="l4-bool">التعبيرات البولية</a><a href="#l4" data-go="l4-str">مقارنة String</a><a href="#l4" data-go="l4-nest">Nested وMultibranch</a><a href="#l4" data-go="l4-misc">Conditional وexit وboolean</a><a href="#l4" data-go="l4-switch">switch وEnum</a></nav><nav data-for="l5" hidden><a href="#l5" data-go="l5-intro">مقدمة</a><a href="#l5" data-go="l5-while">while</a><a href="#l5" data-go="l5-do">do-while</a><a href="#l5" data-go="l5-bug">Bug Infestation</a><a href="#l5" data-go="l5-inf">Infinite وNested</a><a href="#l5" data-go="l5-for">for وfor-each</a><a href="#l5" data-go="l5-prog">Programming with Loops</a></nav><nav data-for="l6" hidden><a href="#l6" data-go="l6-intro">المفهوم والتعريف</a><a href="#l6" data-go="l6-call">الاستدعاء وstatic وMath</a><a href="#l6" data-go="l6-scope">Local وBlocks والتوثيق</a><a href="#l6" data-go="l6-over">Overloading وjavadoc</a></nav><nav data-for="l7" hidden><a href="#l7" data-go="l7-basics">أساسيات Arrays</a><a href="#l7" data-go="l7-methods">Arrays في Methods</a><a href="#l7" data-go="l7-multi">متعددة الأبعاد</a></nav><nav data-for="l2" hidden><a href="#l2" data-go="l2-hw">العتاد والذاكرة</a><a href="#l2" data-go="l2-prog">البرامج</a><a href="#l2" data-go="l2-lang">اللغات والمترجمات</a><a href="#l2" data-go="l2-java">Java Byte-Code</a><a href="#l2" data-go="l2-sip">A Sip of Java</a><a href="#l2" data-go="l2-basics">أساسيات البرمجة</a></nav>
+<nav data-for="l8" hidden><a href="#l8" data-go="l8-process">منهج الحل</a><a href="#l8" data-go="l8-define">تعريف المشكلات</a><a href="#l8" data-go="l8-points">Heuristic</a><a href="#l8" data-go="l8-decomp">Decomposition</a><a href="#l8" data-go="l8-tree">Tree Structure</a><a href="#l8" data-go="l8-devise">الاستراتيجيات</a><a href="#l8" data-go="l8-abs">Abstraction</a><a href="#l8" data-go="l8-model">Modeling</a></nav><nav data-for="l9" hidden><a href="#l9" data-go="l9-bugs">Bugs</a><a href="#l9" data-go="l9-types">أنواع الأخطاء</a><a href="#l9" data-go="l9-mitigate">Mitigating Errors</a><a href="#l9" data-go="l9-test">Testing</a><a href="#l9" data-go="l9-debug">Debugging</a><a href="#l9" data-go="l9-sum">Summary</a></nav>
+</div>
+<main>
+<div class="lec" id="lec-l1">
+
+<section id="ct">
+<h2>١. ما هو التفكير الحاسوبي (CT)؟</h2>
+<ul>
+<li><b>CT</b> مرتبط بعلم الحاسب (CS)، وCS هو المجال اللي يعلمنا كيف نجعل الآلات تنفذ ما نريد.</li>
+<li>رسم المحاضرة: دائرتان متقاطعتان، Computational Thinking وComputer Science، و<b>Coding</b> في منطقة التقاطع بينهما.</li>
+<li>يستخلص دروساً ومبادئ من علم الحاسب: كيف تلتقط التفاصيل الأساسية للمشكلة، وكيف تصيغها بطريقة يفهمها الحاسوب، وكيف تتبع عملية حل يمكن أتمتتها.</li>
+<li>هو <b>أسلوب لحل المشكلات</b> باستخدام ممارسات ومبادئ من علم الحاسب لصياغة حل يقدر الحاسوب ينفذه.</li>
+<li>فكرة جديدة وقديمة في نفس الوقت، و<b>ليست للمبرمجين فقط</b> بل تُطبَّق في مجالات متنوعة.</li>
+</ul>
+<h3>لمن هو CT؟</h3>
+<ul>
+<li>مهم لأي شخص سواء اشتغل في الحوسبة أو لا؛ يمكّنه من حل المشكلة ودمج الحاسوب في الحل لتنفيذه بسرعة وكفاءة.</li>
+<li>لمن يريد مهنة في تطوير البرمجيات: يربط تحليل المشكلة بمعرفة وتقنية CS، ويعطي مهارات حل أساسية لحلول عالية الجودة، ويجعل البرمجيات أكثر <b>متانة وقوة وجودة تصميم وقابلية للتطبيق وخلواً من الأخطاء</b>.</li>
+</ul>
+<h3>كيف يُستخدم؟</h3>
+<p>يطبقه أي شخص يحل مشكلة ويريد للحاسوب دوراً في الحل. أمثلة: تنظيم حفل تخرج <span class="en">(Pipelining)</span>، التنبؤ بالتغير المناخي، مساعدة الشرطة والمحامين والقضاة.</p>
+<h3>ما الذي ليس CT؟</h3>
+<p>الهدف النهائي <b>ليس</b> تعليم الجميع التفكير مثل عالم الحاسب، بل تعليمهم تطبيق هذه العناصر المشتركة لحل المشكلات واكتشاف أسئلة جديدة في كل التخصصات وبينها.</p>
+<h3>نقاط القصور الحالية</h3>
+<ul>
+<li><b>النضج <span class="en">(Maturity)</span>:</b> جذوره تمتد لعقود، لكنه كمفهوم رسمي لا يزال غير ناضج نسبياً.</li>
+<li><b>الفعالية <span class="en">(Efficacy)</span>:</b> الأدلة قليلة على فعالية تدريسه لأنه لم يُدرَّس على نطاق واسع لفترة طويلة، لكنها ستزيد مع الدراسات.</li>
+<li><b>الإمبريالية المتصورة <span class="en">(Perceived imperialism)</span>:</b> كثير من ممارساته ليست أصلية في علم الحاسب، بل استُخدمت في مجالات أخرى وفي الحياة اليومية منذ زمن، ولا تصبح "حاسوبية" فقط لأنها وجدت تطبيقاً في الحوسبة.</li>
+</ul>
+</section>
+
+<section id="logic">
+<h2>٢. التفكير المنطقي</h2>
+<h3>المنطق البولياني <span class="en">(Boolean Logic)</span></h3>
+<p>منطق يتعامل مع عبارات لها قيمتان فقط: <b>صح (1)</b> أو <b>خطأ (0)</b>، وتسمى <b>قضايا (propositions)</b>.</p>
+<ul>
+<li>لها قيمة واحدة فقط في أي وقت.</li>
+<li>معناها واضح وغير غامض.</li>
+<li>يمكن تركيبها لقضايا مركبة أعقد <span class="en">(compound propositions)</span>.</li>
+</ul>
+<h3>المنطق الرمزي <span class="en">(Symbolic Logic)</span></h3>
+<p>استخدام رموز بدل جمل اللغة الطبيعية. مثال (لعبة XO):</p>
+<div class="box">P = على الأقل مربع واحد فاضي &nbsp;|&nbsp; Q = ولا لاعب حقق صفاً &nbsp;|&nbsp; S = اللعبة مستمرة<br><b class="en">If P and Q, then S</b></div>
+<h3>العوامل المنطقية</h3>
+<div class="tw"><table>
+<tr><th>العامل</th><th>الاسم</th><th>الرمز</th><th>مثال</th></tr>
+<tr><td>AND</td><td>conjunction</td><td>Ʌ</td><td>A Ʌ B</td></tr>
+<tr><td>OR</td><td>disjunction</td><td>V</td><td>A V B</td></tr>
+<tr><td>NOT</td><td>negation</td><td>¬</td><td>¬A</td></tr>
+<tr><td>IMPLIES</td><td>implication</td><td>→</td><td>A → B</td></tr>
+<tr><td>IF AND ONLY IF</td><td>biconditional</td><td>↔</td><td>A ↔ B</td></tr>
+</table></div>
+<h3>جدول الصحة <span class="en">(Truth Table)</span></h3>
+<div class="tw"><table>
+<tr><th>P</th><th>Q</th><th>P AND Q</th><th>P OR Q</th><th>NOT P</th><th>P IMPLIES Q</th><th>Q IFF P</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</table></div>
+</section>
+
+<section id="algo">
+<h2>٣. التفكير الخوارزمي</h2>
+<h3>الخوارزمية <span class="en">(Algorithm)</span></h3>
+<ul>
+<li>تسلسل خطوات محددة بوضوح يصف عملية تتبع <b>مجموعة منتهية من التعليمات غير الغامضة</b> ولها بداية ونهاية واضحتان.</li>
+<li>الخوارزمية الصحيحة هي الأساس النهائي لأي حل قائم على الحاسوب.</li>
+<li>تُمثَّل بـ <b>pseudocode</b> (طريقة غير رسمية لكتابتها) أو <b>flowchart</b> (تمثيل بياني برموز وأسهم).</li>
+<li>تعريفها: مجموعة خطوات فردية، <b>definiteness</b> (محددة بدقة)، وتُنفَّذ بالترتيب المحدد.</li>
+</ul>
+<pre>PROGRAM Add:
+a = 10
+b = 20
+sum = a + b
+PRINT sum
+END.</pre>
+<p>الـ flowchart لنفس المثال: START ← a=10 ← b=20 ← sum=a+b ← PRINT sum ← STOP.</p>
+<h3>المتغيرات <span class="en">(Variables)</span></h3>
+<ul>
+<li>خطوة واحدة فقط يمكن النظر فيها في أي وقت، وبعد تنفيذها الحاسوب <b>ينساها</b> وينتقل للتالية.</li>
+<li>لو أردنا أن يتذكر النتيجة لاستخدامها لاحقاً لازم نخبره صراحة، والخوارزميات توفر ذلك عبر المتغيرات.</li>
+<li>المتغير = مكان مخصص للمعلومات المهمة التي يجب على الحاسوب تتبعها، ويمكن تحديث قيمته أثناء التنفيذ وهذا يسمى <b>الإسناد (assignment)</b>.</li>
+</ul>
+<h3>التحكم في تنفيذ الخوارزمية</h3>
+<p><b>١. الاختيار <span class="en">(Selection)</span>:</b> نقطة يقرر فيها الحاسوب بين تنفيذ مجموعة خطوات أو لا. مثال: نقرأ x، فإذا x&gt;0 نطبع "x is positive" وإلا نطبع "x is negative".</p>
+<p><b>٢. التكرار <span class="en">(Iteration / Looping)</span>:</b> تكرار سلسلة خطوات مراراً بدون كتابة كل خطوة يدوياً، والمتغيرات تتحكم في التنفيذ.</p>
+<ul>
+<li>مثال أغنية Five little ducks: نفس المقطع يتكرر مع تغيّر العدد.</li>
+<li>مثال Loop Flowchart: نبدأ بـ i=0، وطالما i&lt;=10 نطبع i ثم نزيده بواحد، وعند الخطأ نتوقف.</li>
+<li>نوعان: تنفيذ شيء <b>عدداً محدداً من المرات</b> (كرر الآية 99 مرة)، أو <b>طالما الشرط صحيح</b> (كرر الآية حتى تتقنها).</li>
+</ul>
+<h3>مثال: خوارزمية لعبة XO</h3>
+<pre>1. game is started
+2. begin loop:
+3.   prompt player to choose a square
+4.   if chosen square is not occupied, then put player's symbol in
+     that square
+5.   check board to see if a row has been achieved
+6.   if a row has been achieved, then game is won
+7.   if a row has not been achieved and no squares are available,
+     then game is drawn
+8.   switch to other player
+9. exit loop if game is won or game is drawn
+10. display message 'Game over'</pre>
+</section>
+
+<section id="faulty">
+<h2>٤. الافتراضات الخاطئة عن المنطق والخوارزميات</h2>
+<h3>الحاجة إلى الوضوح والدقة</h3>
+<ul>
+<li>الحاسوب ينفذ بالضبط ما يُقال له، وإذا طُلب منه شيء مستحيل <b>سيتعطل</b>. أمثلة: القسمة على صفر، الحلقة اللانهائية.</li>
+<li>لا يملك <b>ذكاءً فطرياً</b>، ولن يفعل ما لم يُطلب منه (مثال: غسل المكونات قبل الطبخ).</li>
+<li>لا يملك <b>حساً سليماً</b>؛ لن يفسر تعليماتك بطرق مختلفة ولن يملأ الفراغات البديهية في خوارزمية ناقصة (مثال: وصفة غامضة).</li>
+</ul>
+<h3>الاستخدام الخاطئ للعوامل المنطقية</h3>
+<p>الحاسوب يفسرها بشكل مختلف عن الإنسان. أمثلة: "كل من يبدأ اسم عائلته بـ A و B يُعيَّن في المجموعة 1"، و"اللاعب أخذ دوره وانتهت اللعبة".</p>
+<h3>إغفال حالات معينة</h3>
+<ul>
+<li><b>if-then:</b> إذا الدرجة أكبر من 50% اعتبره ناجحاً. (لكن ماذا تحت 50%؟)</li>
+<li><b>if-then-else:</b> إذا أكبر من 50% ناجح، <b>وإلا</b> راسب، وبذلك تُغطى كل الحالات.</li>
+</ul>
+<h3>الشروط المعقدة</h3>
+<p>مثال: "إذا الدرجة ليست أقل من 51% أو أكبر من 80% فاعتبره ناجحاً عادياً..." مع التدرج: راسب، ناجح عادي، ناجح بتميز (فوق 80%).</p>
+<h3>أولوية العمليات</h3>
+<p><b>الرياضية:</b> الأقواس ← الأسس ← القسمة والضرب ← الجمع والطرح. مثال: <span class="en">9 − 3×4</span> تختلف عن <span class="en">(9 − 3)×4</span>.</p>
+<div class="tw"><table>
+<tr><th>الترتيب</th><th>العامل</th><th>الاسم</th></tr>
+<tr><td>1</td><td>()</td><td>الأقواس</td></tr>
+<tr><td>2</td><td>¬</td><td>Not</td></tr>
+<tr><td>3</td><td>&gt; , &lt;</td><td>أكبر من، أصغر من</td></tr>
+<tr><td>4</td><td>Ʌ</td><td>Logical AND</td></tr>
+<tr><td>5</td><td>V</td><td>Logical OR</td></tr>
+</table></div>
+<pre>score = 55:
+¬(score &lt; 51) V score &gt; 80
+¬(false) V (score &gt; 80)
+true V (score &gt; 80)
+true V false
+=&gt; true
+
+score = 85:
+¬(score &lt; 51) V (score &gt; 80)
+¬(false) V (score &gt; 80)
+true V (score &gt; 80)
+true V true
+=&gt; true</pre>
+</section>
+
+<section id="solve">
+<h2>٥. منهجية حل المشكلات</h2>
+<ol>
+<li><b>Form hypothesis</b> (فهم المشكلة)</li>
+<li><b>Plan experiment</b> (وضع خطة)</li>
+<li><b>Execute experiment</b> (تنفيذ الخطة)</li>
+<li><b>Evaluate results</b> (المراجعة والتوسيع)</li>
+</ol>
+<div class="key">لا تنزعج من الحجم والتعقيد الظاهري للمشكلة، وقاوم الرغبة في القفز مباشرة لكتابة الحل.</div>
+<h3>تعريف المشكلات</h3>
+<ul>
+<li>إذا أعطاك شخص آخر المشكلة، أعد صياغتها <b>بكلماتك</b>.</li>
+<li>حاول تمثيلها بالصور والمخططات.</li>
+<li>تأكد أن المعلومات المعروفة كافية لتكوين حل، وإلا اجعل المجهولات صريحة.</li>
+</ul>
+<div class="key">الهدف يحدد <b>ماذا</b> يجب فعله، وليس <b>كيف</b> يجب فعله.</div>
+<h3>نقاط رئيسية</h3>
+<p>الجودة <span class="en">(Quality)</span>، التعاون <span class="en">(Collaboration)</span>، التكرار <span class="en">(Iteration)</span>. و<b>Heuristic</b> استراتيجية تعطي عادة إجابة "جيدة بما يكفي" لكن ليس بالضرورة مثلى.</p>
+<h3>التفكيك <span class="en">(Decomposition)</span></h3>
+<ul>
+<li>تقسيم مشكلة معقدة إلى أجزاء أبسط يسهل التعامل معها، وهو استراتيجية <b>فرّق تسد (divide-and-conquer)</b>.</li>
+<li>أهميته لـ CT تأتي من تجارب علم الحاسب، فالمبرمجون يتعاملون مع مشاكل كبيرة ذات أجزاء مترابطة.</li>
+<li><b>Recursion:</b> تقنية تعرّف حل المشكلة الكبيرة بدلالة مشاكل أصغر وأبسط من نفس شكل المشكلة الأصلية.</li>
+<li>التفكيك <b>لا ينتج خطة عمل كاملة</b>: يُظهر المهام لكن ليس ترتيب تنفيذها، لكن العلاقات بين المشاكل الفرعية تظهر.</li>
+<li>يساعد على التعاون إذا فُككت المشكلة بحيث تُحل أجزاؤها بشكل مستقل.</li>
+</ul>
+<h3>بنية الشجرة <span class="en">(Tree Structure)</span></h3>
+<ul>
+<li>كيانات منظمة في علاقات هرمية؛ كل أب <span class="en">(parent)</span> له أي عدد من الأبناء <span class="en">(child)</span> بما فيه صفر.</li>
+<li>للشجرة <b>جذر (root)</b> واحد، والكيانات بلا أبناء تسمى <b>أوراقاً (leaves)</b>.</li>
+</ul>
+<pre>Science project
+├─ 1. Background research
+├─ 2. Experimentation
+├─ 3. Write dissertation
+│   ├─ 3.1 Front matter
+│   │    ├─ 3.1.1 write title page
+│   │    ├─ 3.1.2 write copyright section
+│   │    ├─ 3.1.3 write abstract
+│   │    ├─ 3.1.4 write contents section
+│   │    └─ 3.1.5 write list of figures section
+│   ├─ 3.2 Introduction
+│   ├─ 3.3 Literature review
+│   ├─ 3.4 Experiment description
+│   ├─ 3.5 Results
+│   ├─ 3.6 Conclusions
+│   ├─ 3.7 References
+│   └─ 3.8 Appendices
+└─ 4. Submit dissertation</pre>
+<h3>استراتيجيات فعالة</h3>
+<p>فكّر نقدياً، حل حالة ملموسة، ابحث عن مشكلة مشابهة، اعمل بالعكس.</p>
+</section>
+
+<section id="patterns">
+<h2>٦. الأنماط والتعميم</h2>
+<p>بعد إيجاد حل، حسّنه وقوّه. والتعرف على <b>الأنماط</b> خطوة مبكرة حاسمة. مثال: رسم وجه مبتسم:</p>
+<pre>1. Draw circle with radius 30 at position 50,50 with line thickness 2.
+2. Draw circle with radius 6 at position 40,40 with line thickness 1.
+3. Draw circle with radius 3 at position 40,40 filled black.
+4. Draw circle with radius 6 at position 60,40 with line thickness 1.
+5. Draw circle with radius 3 at position 60,40 filled black.
+6. Draw red line from position 30,70 to position 70,70 with line thickness 1.</pre>
+<div class="box">
+<b>الأنماط المعقدة:</b>
+<ul>
+<li>تسلسل تعليمات ← <b>حلقات (loops)</b></li>
+<li>مجموعات تعليمات منفصلة ← <b>روتينات فرعية (subroutines)</b></li>
+<li>شروط أو معادلات ← <b>قواعد (rules)</b></li>
+</ul></div>
+<h3>Loops</h3>
+<p>الكتلة الأصلية:</p>
+<pre>Draw circle with radius 6 at position 40,40
+Draw circle with radius 3 at position 40,40 filled black
+Draw circle with radius 6 at position 60,40
+Draw circle with radius 3 at position 60,40 filled black</pre>
+<p>نلاحظ نمطاً: آخر خطوتين تكرران أول خطوتين مع اختلاف بسيط في الموضع، فنضعها في حلقة:</p>
+<pre>Let coordinates = (40,40), (60,40)
+For each coordinate (x,y) do the following:
+    Draw circle with radius 6 at position (x,y)
+    Draw circle with radius 3 at position (x,y) filled black</pre>
+<h3>Subroutines</h3>
+<p>لو نرسم وجوهاً عدة وأردنا تغيير شكل العين، سنعدل في أماكن كثيرة. الحل تعميم يبقي تعريف العين في مكان واحد ويوفر وقت الكتابة.</p>
+<pre>A concrete example of drawing an eye:
+    Draw circle with radius 6 at position 40,40
+    Draw circle with radius 3 at position 40,40 filled black
+
+Generalised version:
+    Draw circle with radius r1 at position x,y
+    Draw circle with radius r2 at position x,y filled black
+
+'Draw eye' is a subroutine (r1, r2, x, y):
+    Draw circle with radius r1 at position x,y
+    Draw circle with radius r2 at position x,y filled black
+
+Call 'draw eye' with parameters r1=6, r2=3, x=40, y=40
+Call 'draw eye' with parameters r1=6, r2=3, x=60, y=40
+Call 'draw eye' with parameters r1=4, r2=2, x=240, y=40
+Call 'draw eye' with parameters r1=4, r2=2, x=250, y=40</pre>
+<p>التعليمات داخل الروتين تكون مزاحة <span class="en">(indented)</span> للوضوح، وكلما أردت رسم عين تستدعي الروتين مع معاملات.</p>
+<h3>Rules</h3>
+<p>نصف قطر الدائرة الداخلية للعين دائماً نصف الخارجية، فنُدخل القاعدة في الروتين:</p>
+<pre>'Draw eye' is a subroutine (r, x, y):
+    Draw circle with radius r at position x,y
+    Draw circle with radius 1/2 r at position x,y filled black</pre>
+<ul>
+<li>الشروط مؤشر جيد على القواعد، إضافة إلى المعادلات، وتُعرف عادة بكلمات مثل "when" و"unless" وأنماط "if–then".</li>
+<li>مثال: "إذا الدائرة غير معبأة بلون فإنها تأخذ لون الخلفية" وهي قاعدة ضمنية في رسم كل دائرة.</li>
+</ul>
+</section>
+</div>
+<div class="lec" id="lec-l2" hidden>
+<section id="l2-hw">
+<h2>١. أساسيات الحاسوب: العتاد والذاكرة</h2>
+<div class="box"><b>محاور الجزء الأول:</b> Hardware and Memory، Programs، Programming Languages and Compilers، Java Byte-Code.</div>
+<h3>العتاد والبرمجيات <span class="en">(Hardware and Software)</span></h3>
+<ul>
+<li>الحاسوب يتكون من <b>hardware</b> و<b>software</b>.</li>
+<li><b>Hardware:</b> الأجزاء الملموسة من الحاسوب.</li>
+<li><b>Software:</b> البرامج، وهي مجموعات تعليمات يتبعها الحاسوب.</li>
+<li>معرفة أساسيات العتاد تساعدنا على فهم البرمجيات.</li>
+</ul>
+<h3>مكونات الحاسوب الحديث</h3>
+<ul>
+<li><b>Input devices</b> (لوحة المفاتيح، الماوس...).</li>
+<li><b>Output devices</b> (الشاشة، الطابعة...).</li>
+<li><b>Processor</b> (المعالج).</li>
+<li>نوعان من الذاكرة: <b>main memory</b> و<b>auxiliary memory</b>.</li>
+</ul>
+<h3>المعالج <span class="en">(The Processor)</span></h3>
+<ul>
+<li>يسمى أيضاً <b>CPU</b> (central processing unit) أو الـ chip (مثل معالج Pentium).</li>
+<li>يعالج تعليمات البرنامج.</li>
+<li>يستطيع معالجة تعليمات <b>بسيطة جداً فقط</b>.</li>
+<li>قوة الحوسبة تأتي من <b>السرعة</b> و<b>تعقيد البرنامج</b> (program intricacy).</li>
+</ul>
+<h3>الذاكرة <span class="en">(Memory)</span></h3>
+<p>تحتفظ بـ: البرامج، والبيانات التي يعالجها الحاسوب، ونتائج المعالجة المؤقتة. ولها نوعان:</p>
+<div class="tw"><table>
+<tr><th></th><th>Main memory</th><th>Auxiliary memory</th></tr>
+<tr><td>الاسم الآخر</td><td>ذاكرة العمل (working memory)</td><td>Secondary memory</td></tr>
+<tr><td>ماذا تخزن</td><td>البرنامج الحالي، والبيانات التي يستخدمها، ونتائج الحسابات المؤقتة</td><td>الملفات والبرامج على المدى الطويل</td></tr>
+<tr><td>أمثلة</td><td>RAM</td><td>Disk drives، CDs، DVDs، flash drives</td></tr>
+<tr><td>الدوام</td><td>—</td><td>دائمة إلى حد ما (nonvolatile)</td></tr>
+<tr><td>وحدة القياس عادة</td><td>Megabytes (مثال: 8 gigabytes من RAM)</td><td>Gigabytes (مثال: قرص صلب 50 gigabyte)</td></tr>
+</table></div>
+<ul>
+<li><b>RAM</b> اختصار random access memory، و<b>byte</b> هو كمية من الذاكرة.</li>
+</ul>
+<h3>Bits, Bytes, Addresses</h3>
+<ul>
+<li><b>Bit:</b> رقم قيمته 0 أو 1.</li>
+<li><b>Byte:</b> يتكون من <b>8 bits</b>.</li>
+<li>كل byte في الذاكرة الرئيسية يقع في موقع مرقم يسمى <b>address</b>.</li>
+</ul>
+<h3>الشكل 1.1: الذاكرة الرئيسية <span class="en">(Main Memory)</span></h3>
+<p>عناوين البايتات من 3021 إلى 3031، وفيها مواقع بأحجام مختلفة:</p>
+<div class="tw"><table>
+<tr><th>Address</th><th>محتوى البايت</th><th>الموقع الذي ينتمي له</th></tr>
+<tr><td>3021</td><td class="l">11110000</td><td rowspan="2">2-byte location at address 3021</td></tr>
+<tr><td>3022</td><td class="l">11001100</td></tr>
+<tr><td>3023</td><td class="l">10101010</td><td>1-byte location at address 3023</td></tr>
+<tr><td>3024</td><td class="l">11001110</td><td rowspan="3">3-byte location at address 3024</td></tr>
+<tr><td>3025</td><td class="l">00110001</td></tr>
+<tr><td>3026</td><td class="l">11100001</td></tr>
+<tr><td>3027</td><td class="l">01100011</td><td rowspan="2">2-byte location at address 3027</td></tr>
+<tr><td>3028</td><td class="l">10100010</td></tr>
+<tr><td>3029</td><td class="l">01111111</td><td></td></tr>
+<tr><td>3030</td><td class="l">10000001</td><td></td></tr>
+<tr><td>3031</td><td class="l">10111100</td><td></td></tr>
+</table></div>
+<h3>تخزين البيانات <span class="en">(Storing Data)</span></h3>
+<ul>
+<li>كل أنواع البيانات (أرقام، حروف، نصوص، صوت، فيديو، وحتى البرامج) تُرمَّز وتُخزَّن باستخدام 1 و0.</li>
+<li>لو احتجنا أكثر من byte واحد نستخدم عدة bytes متجاورة، وعنوان أول byte هو عنوان هذه الوحدة من البايتات.</li>
+</ul>
+<h3>الملفات <span class="en">(Files)</span></h3>
+<ul>
+<li>المجموعات الكبيرة من البايتات في الذاكرة المساعدة تسمى <b>files</b>، ولها أسماء.</li>
+<li>الملفات تُنظَّم في مجموعات تسمى <b>directories</b> أو <b>folders</b>.</li>
+<li>برامج Java تُخزَّن في ملفات، وتُنسخ ملفات البرنامج من الذاكرة المساعدة إلى الرئيسية لتشغيلها.</li>
+</ul>
+<h3>الأصفار والواحدات <span class="en">(0s and 1s)</span></h3>
+<ul>
+<li>من السهل صنع آلات بحالتين مستقرتين فقط، لكن البرمجة بالأصفار والواحدات وحدها صعبة.</li>
+<li>لحسن الحظ، تحويل الأرقام والحروف والنصوص والصوت والفيديو والبرامج يتم <b>تلقائياً</b>.</li>
+</ul>
+</section>
+
+<section id="l2-prog">
+<h2>٢. البرامج</h2>
+<ul>
+<li><b>Program:</b> مجموعة تعليمات يتبعها الحاسوب.</li>
+<li>نستخدم البرامج يومياً تقريباً: email، word processors، ألعاب الفيديو، ماكينات الصراف ATM...</li>
+<li>تنفيذ التعليمات يسمى <b>running</b> أو <b>executing</b> البرنامج.</li>
+</ul>
+<h3>المدخلات والمخرجات <span class="en">(Input and Output)</span></h3>
+<ul>
+<li>الحاسوب عادة يستقبل نوعين من المدخلات: <b>البرنامج</b>، و<b>البيانات</b> التي يحتاجها البرنامج.</li>
+<li><b>Output</b> هو النتيجة (النتائج) الناتجة عن اتباع تعليمات البرنامج.</li>
+</ul>
+<h3>الشكل 1.2: تشغيل برنامج <span class="en">(Running a Program)</span></h3>
+<pre>Data (input for the program) ──▶ [ Program ▶ Computer ] ──▶ Output</pre>
+<p>أحياناً يُعتبر الحاسوب والبرنامج <b>وحدة واحدة</b> (المربع المتقطع في الشكل)، والمبرمجون غالباً يجدون هذا المنظور أكثر ملاءمة.</p>
+<h3>نظام التشغيل <span class="en">(The Operating System)</span></h3>
+<ul>
+<li>برنامج إشرافي <b>يشرف على عمل الحاسوب</b>.</li>
+<li>يسترجع البرنامج ويشغّله لك.</li>
+<li>أمثلة: Microsoft Windows، Apple's Mac OS، Linux، UNIX.</li>
+</ul>
+</section>
+
+<section id="l2-lang">
+<h2>٣. لغات البرمجة والمترجمات</h2>
+<h3>لغات البرمجة <span class="en">(Programming Languages)</span></h3>
+<ul>
+<li>اللغات عالية المستوى <b>(High-level)</b> سهلة الاستخدام نسبياً: Java، C#، C++، Visual Basic، Python، Ruby.</li>
+<li>لكن عتاد الحاسوب <b>لا يفهمها</b>، لذلك يجب ترجمة البرنامج إلى لغة منخفضة المستوى <b>(low-level)</b>.</li>
+</ul>
+<h3>المترجمات <span class="en">(Compilers)</span></h3>
+<ul>
+<li><b>Compiler</b> يترجم البرنامج من لغة عالية المستوى إلى لغة منخفضة المستوى يستطيع الحاسوب تشغيلها.</li>
+<li>تُترجم البرنامج بتشغيل المترجم على النسخة عالية المستوى منه وتسمى <b>source program</b>.</li>
+<li>المترجمات تنتج برامج بلغة الآلة أو لغة التجميع (machine- or assembly-language) تسمى <b>object programs</b>.</li>
+<li>أغلب اللغات عالية المستوى تحتاج مترجماً مختلفاً <b>لكل نوع حاسوب ولكل نظام تشغيل</b>.</li>
+<li>أغلب المترجمات برامج كبيرة جداً ومكلفة الإنتاج.</li>
+</ul>
+</section>
+
+<section id="l2-java">
+<h2>٤. Java Byte-Code</h2>
+<ul>
+<li>مترجم Java <b>لا</b> يترجم البرنامج إلى لغة التجميع أو لغة الآلة لحاسوب معين.</li>
+<li>بل يترجمه إلى <b>byte-code</b>، وهو لغة الآلة لحاسوب افتراضي (أو interpreter) يسمى <b>Java Virtual Machine (JVM)</b>.</li>
+<li>برنامج byte-code سهل الترجمة إلى لغة الآلة لأي حاسوب معين.</li>
+<li>برنامج يسمى <b>interpreter</b> يترجم كل تعليمة byte-code وينفذ تعليمات لغة الآلة الناتجة على الحاسوب قبل أن يترجم التعليمة التالية.</li>
+<li>أغلب برامج Java اليوم تُنفَّذ باستخدام <b>Just-In-Time (JIT) compiler</b>: يُترجم الـ byte-code عند الحاجة ويُخزَّن لإعادة استخدامه لاحقاً بدون إعادة ترجمته.</li>
+</ul>
+<h3>الترجمة والتفسير والتشغيل</h3>
+<ul>
+<li>استخدم المترجم لترجمة برنامج Java إلى byte-code (يتم بالأمر <b class="en">javac</b>).</li>
+<li>استخدم الـ Java virtual machine لترجمة كل تعليمة byte-code إلى لغة الآلة وتشغيل تعليمات لغة الآلة الناتجة (يتم بالأمر <b class="en">java</b>).</li>
+</ul>
+<h3>قابلية النقل <span class="en">(Portability)</span></h3>
+<ul>
+<li>بعد ترجمة برنامج Java إلى byte-code، يمكن استخدامه على أي حاسوب فيه byte-code interpreter <b>بدون إعادة ترجمة</b>.</li>
+<li>يمكن إرسال الـ byte-code عبر الإنترنت واستخدامه في أي مكان في العالم.</li>
+<li>هذا يجعل Java مناسبة لتطبيقات الإنترنت.</li>
+</ul>
+<h3>محمّل الأصناف <span class="en">(Class Loader)</span></h3>
+<ul>
+<li>برنامج Java يتكون عادة من عدة أجزاء تسمى <b>classes</b>.</li>
+<li>كل class قد يكون له مؤلف مختلف، ويُترجم كل واحد منفصلاً إلى byte-code.</li>
+<li><b>Class loader</b> (يسمى <b>linker</b> في لغات برمجة أخرى) يربط الـ classes ببعضها تلقائياً.</li>
+</ul>
+<h3>الشكل 1.3: ترجمة وتشغيل برنامج</h3>
+<pre>Java program                      Data for Java program
+     │                                       │
+Java compiler                                │
+     │                                       │
+Bytecode program                             │
+     │                                       │
+Bytecode interpreter (JVM)                   │
+     │                                       │
+Machine-language instructions                │
+     │                                       │
+Computer execution of machine-language instructions ◀──┘
+     │
+Output of Java program</pre>
+</section>
+
+<section id="l2-sip">
+<h2>٥. A Sip of Java</h2>
+<div class="box"><b>المحاور:</b> Applications and Applets، أول برنامج Java، كتابة وترجمة وتشغيل برنامج Java.</div>
+<h3>Applications و Applets</h3>
+<ul>
+<li>نوعان من برامج Java: <b>applications</b> و<b>applets</b>.</li>
+<li><b>Applications:</b> برامج عادية مخصصة للتشغيل على حاسوبك.</li>
+<li><b>Applets:</b> تطبيقات صغيرة تُرسل إلى مكان آخر على الإنترنت وتعمل هناك. وقد <b>أوقفت Oracle دعمها (deprecated)</b> ولا تدعمها كثير من المتصفحات اليوم، لصالح HTML5 وJavaScript.</li>
+</ul>
+<h3>أول تطبيق Java <span class="en">(Listing 1.1)</span></h3>
+<pre>import java.util.Scanner;
+
+public class FirstProgram
+{
+    public static void main(String[] args)
+    {
+        System.out.println("Hello out there.");
+        System.out.println("I will add two numbers for you.");
+        System.out.println("Enter two whole numbers on a line:");
+
+        int n1, n2;
+
+        Scanner keyboard = new Scanner(System.in);
+        n1 = keyboard.nextInt();
+        n2 = keyboard.nextInt();
+
+        System.out.println("The sum of those two numbers is");
+        System.out.println(n1 + n2);
+    }
+}</pre>
+<ul>
+<li><code class="en">import java.util.Scanner;</code> تجلب الـ class اسمه Scanner من الـ package (المكتبة) <span class="en">java.util</span>.</li>
+<li><code class="en">FirstProgram</code> اسم الـ class (من اختيارك)، والبرنامج يجب أن يكون في ملف اسمه <span class="en">FirstProgram.java</span>.</li>
+<li><code class="en">System.out.println(...)</code> ترسل ناتجاً إلى الشاشة.</li>
+<li><code class="en">int n1, n2;</code> تعلن أن n1 و n2 متغيرات تحمل أعداداً صحيحة (whole numbers).</li>
+<li><code class="en">new Scanner(System.in)</code> تجهّز البرنامج لإدخال لوحة المفاتيح.</li>
+<li><code class="en">keyboard.nextInt()</code> تقرأ عدداً صحيحاً واحداً من لوحة المفاتيح.</li>
+</ul>
+<p>الناتج على الشاشة (Sample screen output)، مع إدخال 12 و30:</p>
+<pre>Hello out there.
+I will add two numbers for you.
+Enter two whole numbers on a line:
+12 30
+The sum of those two numbers is
+42</pre>
+<h3>بعض المصطلحات</h3>
+<ul>
+<li><b>Programmer:</b> الشخص الذي يكتب البرنامج.</li>
+<li><b>User:</b> الشخص الذي يتفاعل مع البرنامج.</li>
+<li><b>Package:</b> مكتبة classes معرَّفة مسبقاً، مثال: <code class="en">import java.util.Scanner;</code></li>
+<li><b>Argument(s):</b> العناصر داخل الأقواس، وتوفر المعلومات التي تحتاجها الـ methods.</li>
+<li><b>Variable:</b> شيء يمكنه تخزين بيانات.</li>
+<li><b>Statement:</b> تعليمة للحاسوب، وتنتهي بفاصلة منقوطة <span class="en">;</span></li>
+<li><b>Syntax:</b> القواعد النحوية للغة البرمجة.</li>
+</ul>
+<h3>الطباعة على الشاشة</h3>
+<pre>System.out.println ("Whatever you want to print");</pre>
+<ul>
+<li><code class="en">System.out</code> كائن (object) لإرسال الناتج إلى الشاشة.</li>
+<li><code class="en">println</code> method تطبع ما بداخل الأقواس على الشاشة.</li>
+<li>الكائن ينفذ إجراءً عندما <b>تستدعي (invoke / call)</b> إحدى الـ methods الخاصة به:</li>
+</ul>
+<pre>objectName.methodName(argumentsTheMethodNeeds);</pre>
+<h3>ترجمة برنامج أو class</h3>
+<ul>
+<li>برنامج Java يتكون من class واحد أو أكثر، ويجب <b>ترجمتها قبل تشغيل البرنامج</b>.</li>
+<li>لا تحتاج لترجمة الـ classes المرفقة مع Java (مثل System و Scanner).</li>
+<li>كل class يجب أن يكون في <b>ملف منفصل</b>.</li>
+<li>اسم الملف يجب أن يكون <b>نفس اسم الـ class</b>.</li>
+</ul>
+<h3>الترجمة والتشغيل</h3>
+<ul>
+<li>استخدم <b>IDE</b> (integrated development environment) الذي يجمع محرر نصوص مع أوامر الترجمة والتشغيل.</li>
+<li>عند ترجمة برنامج Java، نسخة الـ byte-code تحمل نفس الاسم لكن الامتداد يتغير من <b class="en">.java</b> إلى <b class="en">.class</b>.</li>
+<li>برنامج Java قد يضم أي عدد من الـ classes، والـ class المراد تشغيله يحتوي في مكان ما من ملفه على: <code class="en">public static void main(String[] args)</code></li>
+</ul>
+</section>
+
+<section id="l2-basics">
+<h2>٦. أساسيات البرمجة <span class="en">(Programming Basics)</span></h2>
+<div class="box"><b>المحاور:</b> Algorithms، Testing and Debugging، Software Reuse.</div>
+<h3>البرمجة</h3>
+<ul>
+<li>البرمجة <b>عملية إبداعية</b>.</li>
+<li>يمكن تعلمها باكتشاف التقنيات التي يستخدمها المبرمجون ذوو الخبرة.</li>
+<li>هذه التقنيات تنطبق على كل لغات البرمجة تقريباً، ومنها Java.</li>
+</ul>
+<h3>الخوارزميات <span class="en">(Algorithms)</span></h3>
+<ul>
+<li>بتصميم الـ methods يوفر المبرمجون إجراءات تنفذها الكائنات.</li>
+<li>الخوارزمية تصف وسيلة لتنفيذ إجراء.</li>
+<li>بعد تعريف الخوارزمية يصبح التعبير عنها بـ Java (أو أي لغة أخرى) سهلاً عادة.</li>
+<li>الخوارزمية <b>مجموعة تعليمات لحل مشكلة</b>، ويجب التعبير عنها <b>بشكل كامل ودقيق</b>.</li>
+<li>تُكتب عادة بالإنجليزية أو بـ <b>pseudocode</b>.</li>
+</ul>
+<h3>المكونات القابلة لإعادة الاستخدام <span class="en">(Reusable Components)</span></h3>
+<ul>
+<li>أغلب البرامج تُنشأ بدمج مكونات موجودة مسبقاً.</li>
+<li>إعادة الاستخدام توفر <b>الوقت والمال</b>.</li>
+<li>المكونات المعاد استخدامها غالباً <b>أفضل تطويراً وأكثر موثوقية</b>.</li>
+<li>المكونات الجديدة يجب تصميمها لتكون قابلة لإعادة الاستخدام من تطبيقات أخرى.</li>
+</ul>
+<h3>الاختبار وتصحيح الأخطاء <span class="en">(Testing and Debugging)</span></h3>
+<ul>
+<li>تخلص من الأخطاء بتجنبها من الأساس: صمم الـ classes والخوارزميات والـ methods بعناية، وبرمج كل شيء بـ Java بعناية.</li>
+<li>اختبر برنامجك بحالات اختبار مناسبة (بعضها إجابته معروفة)، واكتشف الأخطاء وأصلحها، ثم أعد الاختبار.</li>
+<li>الخطأ في البرنامج يسمى <b>bug</b>، والتخلص منه يسمى <b>debugging</b>.</li>
+</ul>
+<h3>أنواع الأخطاء الثلاثة</h3>
+<div class="tw"><table>
+<tr><th>النوع</th><th>الوصف</th><th>مثال</th></tr>
+<tr><td><b>Syntax errors</b></td><td>أخطاء نحوية؛ قواعد كتابة البرنامج صارمة جداً، و<b>المترجم يكتشفها</b> ويطبع رسالة خطأ.</td><td>استخدام نقطة (.) حيث يتوقع البرنامج فاصلة (,)</td></tr>
+<tr><td><b>Runtime errors</b></td><td>تُكتشف <b>أثناء تشغيل</b> البرنامج وليس أثناء الترجمة؛ عند اكتشافها يوقف الحاسوب البرنامج ويطبع رسالة خطأ.</td><td>محاولة القسمة على 0</td></tr>
+<tr><td><b>Logic errors</b></td><td>لا تُكتشف لا أثناء الترجمة ولا أثناء التشغيل، لكنها تجعل البرنامج يعطي <b>نتائج خاطئة</b>.</td><td>حساب Fahrenheit من Celsius بالضرب في 9/5 ثم الجمع بـ 23 بدل 32</td></tr>
+</table></div>
+<h3>إعادة استخدام البرمجيات <span class="en">(Software Reuse)</span></h3>
+<ul>
+<li>البرامج لا تُنشأ عادة من الصفر بالكامل؛ أغلبها يحتوي مكونات موجودة.</li>
+<li>تُستخدم classes قابلة لإعادة الاستخدام: صمم كائنات class عامة، و<b>Java توفر classes كثيرة</b>.</li>
+<li>الشريحة الأخيرة تعرض توثيق Java (documentation) لـ class اسمه Scanner، وفيها: قائمة أسماء الـ packages، وقائمة أسماء الـ classes، ووصف الـ class المسمى Scanner (<code class="en">java.util.Scanner</code>)، وهو ماسح نصوص بسيط يحلل الأنواع الأولية (primitive types) والنصوص باستخدام regular expressions.</li>
+</ul>
+</section>
+
+</div>
+<div class="lec" id="lec-l3" hidden>
+<section id="l3-vars">
+<h2>١. المتغيرات وأنواع البيانات</h2>
+<div class="box"><b>محاور الجزء الأول:</b> Variables، Data Types، Java Identifiers، Assignment Statements، Simple Input، Simple Screen Output، Constants، Named Constants.</div>
+<h3>المتغيرات <span class="en">(Variables)</span></h3>
+<ul>
+<li>المتغيرات تخزن بيانات مثل الأرقام والحروف؛ فكّر فيها كـ <b>أماكن لتخزين البيانات</b>، وهي تُنفَّذ كـ <b>memory locations</b>.</li>
+<li>البيانات المخزنة في المتغير تسمى <b>value</b>، وتُخزَّن في موقع الذاكرة، ويمكن <b>تغييرها</b>.</li>
+</ul>
+<h3>مثال: Class EggBasket <span class="en">(Listing 2.1)</span></h3>
+<pre>public class EggBasket
+{
+    public static void main(String[] args)
+    {
+        int numberOfBaskets, eggsPerBasket, totalEggs;   // variable declarations
+
+        numberOfBaskets = 10;                            // assignment statements
+        eggsPerBasket = 6;
+
+        totalEggs = numberOfBaskets * eggsPerBasket;
+
+        System.out.println("If you have");
+        System.out.println(eggsPerBasket + " eggs per basket and");
+        System.out.println(numberOfBaskets + " baskets, then");
+        System.out.println("the total number of eggs is " + totalEggs);
+    }
+}</pre>
+<pre>If you have
+6 eggs per basket and
+10 baskets, then
+the total number of eggs is 60</pre>
+<p>متغيرات المثال: <span class="en">numberOfBaskets, eggsPerBasket, totalEggs</span>. وأمثلة تعيين القيم: <code class="en">eggsPerBasket = 6;</code> ثم <code class="en">eggsPerBasket = eggsPerBasket - 2;</code></p>
+<h3>تسمية المتغيرات وتعريفها</h3>
+<ul>
+<li>اختر أسماء مفيدة مثل <span class="en">count</span> أو <span class="en">speed</span>، وليس <span class="en">c</span> أو <span class="en">s</span>.</li>
+<li>عند التعريف (declare) تحدد <b>الاسم والنوع</b>: <code class="en">int numberOfBaskets, eggsPerBasket;</code></li>
+<li>نوع المتغير يحدد أنواع القيم التي يمكنه حملها (int، double، char، ...).</li>
+<li>يجب <b>تعريف المتغير قبل استخدامه</b>.</li>
+</ul>
+<h3>الصيغة والأمثلة</h3>
+<pre>type variable_1, variable_2, …;
+
+int styleChoice, numberOfChecks;
+double balance, interestRate;
+char jointOrIndividual;</pre>
+<p>الـ variable_1 هنا يسمى syntactic variable (متغير عام للصيغة).</p>
+<h3>أنواع البيانات <span class="en">(Data Types)</span></h3>
+<ul>
+<li><b>Class type:</b> يُستخدم لصنف من الكائنات وله بيانات و methods. مثال: <span class="en">"Java is fun"</span> قيمة من النوع String.</li>
+<li><b>Primitive type:</b> يُستخدم لقيم بسيطة <b>غير قابلة للتجزئة (nondecomposable)</b> مثل رقم أو حرف واحد. أمثلة: int، double، char.</li>
+</ul>
+<h3>الأنواع الأولية <span class="en">(Primitive Types)</span></h3>
+<ul>
+<li><b>أربعة</b> أنواع للأعداد الصحيحة: byte، short، int، long (الأكثر شيوعاً <b>int</b>).</li>
+<li><b>نوعان</b> للأعداد العشرية: float، double (الأكثر شيوعاً <b>double</b>).</li>
+<li><b>نوع واحد</b> للحرف: char.</li>
+<li><b>نوع واحد</b> للقيم المنطقية: boolean.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Type</th><th>النوع</th><th>الذاكرة</th><th>المدى</th></tr>
+<tr><td class="l">byte</td><td>Integer</td><td>1 byte</td><td class="l">−128 to 127</td></tr>
+<tr><td class="l">short</td><td>Integer</td><td>2 bytes</td><td class="l">−32,768 to 32,767</td></tr>
+<tr><td class="l">int</td><td>Integer</td><td>4 bytes</td><td class="l">−2,147,483,648 to 2,147,483,647</td></tr>
+<tr><td class="l">long</td><td>Integer</td><td>8 bytes</td><td class="l">−9,223,372,036,854,775,808 to 9,223,372,036,854,775,807</td></tr>
+<tr><td class="l">float</td><td>Floating-point</td><td>4 bytes</td><td class="l">±3.40282347 × 10<sup>+38</sup> to ±1.40239846 × 10<sup>−45</sup></td></tr>
+<tr><td class="l">double</td><td>Floating-point</td><td>8 bytes</td><td class="l">±1.79769313486231570 × 10<sup>+308</sup> to ±4.94065645841246544 × 10<sup>−324</sup></td></tr>
+<tr><td class="l">char</td><td>حرف واحد (Unicode)</td><td>2 bytes</td><td class="l">All Unicode values from 0 to 65,535</td></tr>
+<tr><td class="l">boolean</td><td>—</td><td>1 bit</td><td class="l">true or false</td></tr>
+</table></div>
+<p>أمثلة قيم: الأعداد الصحيحة <span class="en">0 -1 365 12000</span>، العشرية <span class="en">0.99 -22.8 3.14159 5.0</span>، الحروف <span class="en">'a' 'A' '#' ' '</span>، المنطقية <span class="en">true false</span>.</p>
+<h3>المعرِّفات <span class="en">(Java Identifiers)</span></h3>
+<ul>
+<li><b>Identifier</b> هو اسم، مثل اسم المتغير.</li>
+<li>يحتوي فقط على: حروف، أرقام (0 إلى 9)، الشرطة السفلية <span class="en">_</span>، وعلامة الدولار <span class="en">$</span> (لها معنى خاص).</li>
+<li><b>الحرف الأول لا يكون رقماً</b>.</li>
+<li>لا يحتوي مسافات أو نقاط (.) أو نجمات (*) أو رموزاً أخرى. أمثلة غير مسموحة: <span class="en">7-11</span> و <span class="en">oracle.com</span> و <span class="en">util.*</span></li>
+<li>يمكن أن يكون طويلاً بلا حد.</li>
+<li>Java <b>case sensitive</b>: <span class="en">stuff</span> و <span class="en">Stuff</span> و <span class="en">STUFF</span> معرِّفات مختلفة.</li>
+</ul>
+<h3>الكلمات المحجوزة <span class="en">(Keywords / Reserved Words)</span></h3>
+<p>كلمات مثل <span class="en">if</span> لها معنى خاص محدد مسبقاً، ولا يمكن استخدامها كمعرِّفات. أمثلة: <span class="en">int, public, class</span> (القائمة الكاملة في Appendix 1).</p>
+<h3>اصطلاحات التسمية <span class="en">(Naming Conventions)</span></h3>
+<ul>
+<li>أنواع الـ class تبدأ بحرف <b>كبير</b> (مثل <span class="en">String</span>).</li>
+<li>الأنواع الأولية تبدأ بحرف <b>صغير</b> (مثل <span class="en">int</span>).</li>
+<li>المتغيرات من النوعين تبدأ بحرف صغير (مثل <span class="en">myName, myBalance</span>).</li>
+<li>الأسماء المتعددة الكلمات "تُفصَل" بحروف كبيرة.</li>
+</ul>
+<h3>أين تُعرَّف المتغيرات؟</h3>
+<p>قبل استخدامها مباشرة، أو في بداية القسم من البرنامج المحصور داخل <code class="en">{}</code> (مثلاً بداية main).</p>
+</section>
+
+<section id="l3-assign">
+<h2>٢. الإسناد والإدخال والإخراج والثوابت</h2>
+<h3>جمل الإسناد <span class="en">(Assignment Statements)</span></h3>
+<ul>
+<li>تُستخدم لإسناد قيمة لمتغير: <code class="en">answer = 42;</code></li>
+<li>علامة "=" تسمى <b>assignment operator</b>. نقول: "المتغير answer أُسنِد له القيمة 42".</li>
+<li>الصيغة: <code class="en">variable = expression</code>، والـ expression يمكن أن يكون متغيراً آخر، أو literal/constant (مثل رقم)، أو شيئاً أعقد يجمع متغيرات و literals بعوامل مثل + و -.</li>
+</ul>
+<pre>amount = 3.99;
+firstInitial = 'W';
+score = numberOfCards + handicap;
+eggsPerBasket = eggsPerBasket - 2;</pre>
+<h3>التهيئة <span class="en">(Initializing Variables)</span></h3>
+<ul>
+<li>متغير معرَّف لكن لم يُعطَ قيمة يسمى <b>uninitialized</b>.</li>
+<li>متغيرات الـ class غير المهيأة قيمتها <b>null</b>.</li>
+<li>المتغيرات الأولية غير المهيأة قد يكون لها قيمة افتراضية، ومن الممارسات الجيدة <b>ألا تعتمد على القيمة الافتراضية</b>.</li>
+<li>للحماية (ولإرضاء المترجم) أسند قيمة عند التعريف: <code class="en">int count = 0;</code> و <code class="en">char grade = 'A';</code></li>
+</ul>
+<pre>type variable_1 = expression_1, variable_2 = expression_2, …;</pre>
+<h3>تقييم الإسناد <span class="en">(Assignment Evaluation)</span></h3>
+<p>يُقيَّم أولاً التعبير على <b>يمين</b> عامل الإسناد، والنتيجة تُستخدم لتعيين قيمة المتغير على <b>اليسار</b>:</p>
+<pre>score = numberOfCards + handicap;
+eggsPerBasket = eggsPerBasket - 2;</pre>
+<h3>الإدخال البسيط <span class="en">(Simple Input)</span></h3>
+<ul>
+<li>أحياناً البيانات تُؤخذ من المستخدم وقت التشغيل (run time).</li>
+<li>إدخال لوحة المفاتيح يتطلب <code class="en">import java.util.Scanner;</code> في بداية الملف.</li>
+<li>الإنشاء: <code class="en">Scanner keyboard = new Scanner(System.in);</code></li>
+<li>القراءة: <code class="en">eggsPerBasket = keyboard.nextInt();</code> تقرأ قيمة int واحدة وتسندها للمتغير.</li>
+</ul>
+<h3>مثال: class EggBasket2 <span class="en">(Listing 2.2)</span></h3>
+<pre>import java.util.Scanner;
+
+public class EggBasket2
+{
+    public static void main(String[] args)
+    {
+        int numberOfBaskets, eggsPerBasket, totalEggs;
+
+        Scanner keyboard = new Scanner(System.in);
+        System.out.println("Enter the number of eggs in each basket:");
+        eggsPerBasket = keyboard.nextInt();
+        System.out.println("Enter the number of baskets:");
+        numberOfBaskets = keyboard.nextInt();
+
+        totalEggs = numberOfBaskets * eggsPerBasket;
+
+        System.out.println("If you have");
+        System.out.println(eggsPerBasket + " eggs per basket and");
+        System.out.println(numberOfBaskets + " baskets, then");
+        System.out.println("the total number of eggs is " + totalEggs);
+
+        System.out.println("Now we take two eggs out of each basket.");
+
+        eggsPerBasket = eggsPerBasket - 2;
+        totalEggs = numberOfBaskets * eggsPerBasket;
+
+        System.out.println("You now have");
+        System.out.println(eggsPerBasket + " eggs per basket and");
+        System.out.println(numberOfBaskets + " baskets.");
+        System.out.println("The new total number of eggs is " + totalEggs);
+    }
+}</pre>
+<p>الناتج مع إدخال 6 ثم 10: يطبع 60 أولاً، ثم بعد إنقاص بيضتين من كل سلة: 4 بيض في السلة و10 سلال والمجموع الجديد <b>40</b>.</p>
+<h3>الإخراج البسيط على الشاشة</h3>
+<pre>System.out.println("The count is " + count);</pre>
+<p>تطبع النص الثابت (string literal) <span class="en">"The count is "</span> متبوعاً بالقيمة الحالية للمتغير <span class="en">count</span>.</p>
+<h3>الثوابت <span class="en">(Constants)</span></h3>
+<ul>
+<li>التعبيرات الحرفية (literals) مثل <span class="en">2</span> و <span class="en">3.7</span> و <span class="en">'y'</span> تسمى constants.</li>
+<li>الثوابت الصحيحة يمكن أن يسبقها + أو - لكن <b>لا تحتوي فواصل (commas)</b>.</li>
+<li>الثوابت العشرية تُكتب بأرقام بعد الفاصلة العشرية، أو باستخدام <b>e notation</b>.</li>
+</ul>
+<h3>الصيغة العلمية <span class="en">(e Notation)</span></h3>
+<ul>
+<li>تسمى أيضاً scientific notation أو floating-point notation.</li>
+<li><span class="en">865000000.0</span> تُكتب <span class="en">8.65e8</span>، و <span class="en">0.000483</span> تُكتب <span class="en">4.83e-4</span>.</li>
+<li>العدد الذي قبل e لا يلزم أن يحتوي فاصلة عشرية.</li>
+</ul>
+<h3>عدم دقة الأعداد العشرية <span class="en">(Imprecision)</span></h3>
+<p>الأعداد العشرية غالباً <b>تقريبية</b> لأنها تُخزَّن بعدد محدود من الـ bits. لذلك <span class="en">1.0/3.0</span> أقل قليلاً من 1/3، و <span class="en">1.0/3.0 + 1.0/3.0 + 1.0/3.0</span> أقل من 1.</p>
+<h3>الثوابت المسماة <span class="en">(Named Constants)</span></h3>
+<p>تتيح Java تعريف متغير وتهيئته وتثبيت قيمته بحيث لا يمكن تغييرها:</p>
+<pre>public static final Type Variable = Constant;
+
+public static final double PI = 3.14159;</pre>
+</section>
+
+<section id="l3-arith">
+<h2>٣. التوافق والتحويل والعمليات الحسابية</h2>
+<div class="box"><b>محاور الجزء الثاني:</b> Assignment Compatibilities، Type Casting، Arithmetic Operations، Parentheses and Precedence Rules، Specialized Assignment Operators، Case Study: Vending Machine Change، Increment and Decrement Operators.</div>
+<h3>توافق الإسناد <span class="en">(Assignment Compatibilities)</span></h3>
+<ul>
+<li>Java <b>strongly typed</b>: لا يمكنك مثلاً إسناد قيمة عشرية لمتغير معرَّف لتخزين عدد صحيح.</li>
+<li>أحياناً التحويل بين الأعداد ممكن: <code class="en">doubleVariable = 7;</code> ممكن حتى لو المتغير من النوع double.</li>
+<li>يمكن إسناد قيمة من نوع إلى متغير من أي نوع <b>أبعد إلى اليمين</b> في هذا الترتيب، لكن ليس إلى اليسار:</li>
+</ul>
+<pre>byte --> short --> int --> long --> float --> double</pre>
+<ul><li>يمكنك إسناد قيمة من النوع char إلى متغير من النوع int.</li></ul>
+<h3>التحويل القسري <span class="en">(Type Casting)</span></h3>
+<ul>
+<li>يغيّر <b>مؤقتاً</b> قيمة المتغير من نوعه المعرَّف إلى نوع آخر.</li>
+</ul>
+<pre>double distance;
+distance = 9.0;
+int points;
+points = (int)distance;   // illegal without (int)</pre>
+<ul>
+<li>قيمة <code class="en">(int)distance</code> هي 9، وقيمة <span class="en">distance</span> قبل التحويل وبعده تبقى 9.0.</li>
+<li>أي قيمة غير صفرية يمين الفاصلة العشرية <b>تُقتطَع (truncated)</b> ولا تُقرَّب.</li>
+</ul>
+<h3>العوامل الحسابية <span class="en">(Arithmetic Operators)</span></h3>
+<ul>
+<li>التعبيرات الحسابية تُكوَّن بالعوامل <span class="en">+ - * /</span> مع متغيرات أو أرقام تسمى <b>operands</b>.</li>
+<li>إذا كان الـ operands من <b>نفس النوع</b> فالناتج من ذلك النوع.</li>
+<li>إذا كان أحدهما عشرياً والآخر صحيحاً فالناتج <b>عشري</b>.</li>
+<li>مثال: <span class="en">hoursWorked</span> هو int قيمته 40، و <span class="en">payRate</span> هو double قيمته 8.25، فإن <code class="en">hoursWorked * payRate</code> هو double قيمته <b>500.0</b> (حسب الشريحة).</li>
+<li>التعبير ذو عاملين أو أكثر يُنظر إليه كسلسلة خطوات، كل خطوة بين operand-ين فقط، وناتج خطوة يصبح operand في التالية. مثال: <code class="en">balance + (balance * rate)</code></li>
+<li>إذا كان أحد الـ operands على الأقل عشرياً والباقي صحيحاً فالناتج عشري، والنتيجة هي <b>النوع الأبعد يميناً</b> من القائمة: <span class="en">byte → short → int → long → float → double</span>.</li>
+</ul>
+<h3>عامل القسمة <span class="en">(The Division Operator)</span></h3>
+<ul>
+<li><code class="en">/</code> يتصرف كما هو متوقع إذا كان أحد الـ operands عشرياً.</li>
+<li>إذا كان الـ operands صحيحين فالناتج <b>يُقتطَع ولا يُقرَّب</b>. لذلك <span class="en">99/100</span> قيمتها <b>0</b>.</li>
+</ul>
+<h3>عامل الباقي <span class="en">(The mod Operator %)</span></h3>
+<ul>
+<li>يُستخدم مع operands صحيحة للحصول على <b>الباقي</b> بعد القسمة الصحيحة.</li>
+<li>14 مقسومة على 4 = 3 والباقي 2، إذن <code class="en">14 % 4</code> = <b>2</b>.</li>
+<li>استخداماته: معرفة هل العدد زوجي أو فردي، ومعرفة هل عدد صحيح يقبل القسمة على آخر بدون باقي.</li>
+</ul>
+<h3>الأقواس وقواعد الأولوية <span class="en">(Parentheses and Precedence)</span></h3>
+<ul>
+<li>الأقواس توضح ترتيب تنفيذ العمليات: <code class="en">(cost + tax) * discount</code> تختلف عن <code class="en">cost + (tax * discount)</code>.</li>
+<li>بدون أقواس يُقيَّم التعبير حسب <b>قواعد الأولوية</b>.</li>
+</ul>
+<h3>الشكل 2.2: قواعد الأولوية <span class="en">(Precedence Rules)</span></h3>
+<div class="tw"><table>
+<tr><th>الأولوية</th><th>العوامل</th></tr>
+<tr><td>الأولى (الأعلى)</td><td>العوامل الأحادية unary: <span class="en">+ ، − ، ! ، ++ ، --</span></td></tr>
+<tr><td>الثانية</td><td>العوامل الحسابية الثنائية: <span class="en">* ، / ، %</span></td></tr>
+<tr><td>الثالثة (الأدنى)</td><td>العوامل الحسابية الثنائية: <span class="en">+ ، −</span></td></tr>
+</table></div>
+<ul>
+<li>الثنائية <span class="en">* / %</span> أدنى أولوية من الأحادية <span class="en">+ - ++ -- !</span>، لكن أعلى أولوية من الثنائية <span class="en">+ -</span>.</li>
+<li>عند تساوي أولوية عوامل <b>ثنائية</b>، العامل الذي على <b>اليسار</b> يعمل قبل الذي على اليمين.</li>
+<li>عند تساوي أولوية عوامل <b>أحادية</b>، العامل الذي على <b>اليمين</b> يعمل قبل الذي على اليسار.</li>
+<li>حتى لو الأقواس غير لازمة يمكن استخدامها لتوضيح الكود: <code class="en">balance + (interestRate * balance)</code>.</li>
+<li>المسافات أيضاً توضح الكود: <code class="en">balance + interestRate * balance</code>، لكنها <b>لا تحدد الأولوية</b>.</li>
+</ul>
+<h3>الشكل 2.3: تعبيرات حسابية في Java</h3>
+<div class="tw"><table>
+<tr><th>الرياضيات العادية</th><th class="l">Java (Preferred Form)</th><th class="l">Java (Parenthesized)</th></tr>
+<tr><td class="l">rate² + delta</td><td class="l">rate * rate + delta</td><td class="l">(rate * rate) + delta</td></tr>
+<tr><td class="l">2(salary + bonus)</td><td class="l">2 * (salary + bonus)</td><td class="l">2 * (salary + bonus)</td></tr>
+<tr><td class="l">1 / (time + 3·mass)</td><td class="l">1 / (time + 3 * mass)</td><td class="l">1 / (time + (3 * mass))</td></tr>
+<tr><td class="l">(a − 7) / (t + 9v)</td><td class="l">(a - 7) / (t + 9 * v)</td><td class="l">(a - 7) / (t + (9 * v))</td></tr>
+</table></div>
+<h3>عوامل الإسناد المتخصصة <span class="en">(Specialized Assignment Operators)</span></h3>
+<p>يمكن دمج عامل الإسناد مع العوامل الحسابية (<span class="en">- * / %</span> أيضاً):</p>
+<pre>amount = amount + 5;
+// can be written as
+amount += 5;</pre>
+<h3>دراسة حالة: باقي آلة البيع <span class="en">(Vending Machine Change)</span></h3>
+<ul>
+<li><b>المتطلبات:</b> المستخدم يدخل مبلغاً بين 1 سنت و99 سنتاً، والبرنامج يحدد توليفة عملات تساوي المبلغ. مثلاً 55 سنتاً = ربعان (quarters) وعملة nickel واحدة.</li>
+</ul>
+<pre>Enter a whole number from 1 to 99.
+The machine will determine a combination of coins.
+87
+87 cents in coins:
+3 quarters
+1 dime
+0 nickels
+2 pennies</pre>
+<ul>
+<li><b>المتغيرات:</b> <code class="en">int amount, quarters, dimes, nickels, pennies;</code></li>
+</ul>
+<p><b>الخوارزمية - النسخة الأولى:</b></p>
+<ol>
+<li>اقرأ المبلغ.</li>
+<li>أوجد أكبر عدد من الـ quarters في المبلغ.</li>
+<li>اطرح قيمة الـ quarters من المبلغ.</li>
+<li>كرر الخطوتين الأخيرتين للـ dimes ثم nickels ثم pennies.</li>
+<li>اطبع المبلغ الأصلي وكمية كل عملة.</li>
+</ol>
+<p><b>المشكلة:</b> الخوارزمية لا تعمل جيداً؛ المبلغ الأصلي يتغير بالخطوات الوسيطة فتضيع قيمته. الحل: تغيير قائمة المتغيرات إلى <code class="en">int amount, originalAmount, quarters, dimes, nickles, pennies;</code> وتحديث الخوارزمية.</p>
+<p><b>الخوارزمية - النسخة الثانية:</b></p>
+<ol>
+<li>اقرأ المبلغ.</li>
+<li>اصنع <b>نسخة</b> من المبلغ.</li>
+<li>أوجد أكبر عدد من الـ quarters في المبلغ.</li>
+<li>اطرح قيمة الـ quarters من المبلغ.</li>
+<li>كرر الخطوتين الأخيرتين للـ dimes ثم nickels ثم pennies.</li>
+<li>اطبع المبلغ الأصلي وكمية كل عملة.</li>
+</ol>
+<h3>برنامج ChangeMaker <span class="en">(Listing 2.3)</span></h3>
+<pre>import java.util.Scanner;
+
+public class ChangeMaker
+{
+    public static void main(String[] args)
+    {
+        int amount, originalAmount,
+            quarters, dimes, nickels, pennies;
+
+        System.out.println("Enter a whole number from 1 to 99.");
+        System.out.println("I will find a combination of coins");
+        System.out.println("that equals that amount of change.");
+
+        Scanner keyboard = new Scanner(System.in);
+        amount = keyboard.nextInt();
+
+        originalAmount = amount;
+        quarters = amount / 25;
+        amount = amount % 25;
+        dimes = amount / 10;
+        amount = amount % 10;
+        nickels = amount / 5;
+        amount = amount % 5;
+        pennies = amount;
+
+        System.out.println(originalAmount +
+                           " cents in coins can be given as:");
+        System.out.println(quarters + " quarters");
+        System.out.println(dimes + " dimes");
+        System.out.println(nickels + " nickels and");
+        System.out.println(pennies + " pennies");
+    }
+}</pre>
+<ul>
+<li>مع 87: <span class="en">87 / 25 = 3</span> و <span class="en">87 % 25 = 12</span>، أي 3 quarters والباقي 12 سنتاً.</li>
+<li><b>كيف نحدد عدد الـ quarters؟</b> بالقسمة الصحيحة: في 55 سنتاً ربعان، وفي 65 سنتاً ربعان أيضاً لأن <span class="en">55 / 25 = 2</span> و <span class="en">65 / 25 = 2</span> (الشريحة كتبت 55 / 2 بالخطأ الطباعي).</li>
+<li><b>كيف نحدد المبلغ المتبقي؟</b> بـ <span class="en">mod</span>: <span class="en">55 % 25 = 5</span> و <span class="en">65 % 25 = 15</span>. وكذلك للـ dimes والـ nickels، والـ pennies هي ببساطة <span class="en">amount % 5</span>.</li>
+</ul>
+<h3>اختبار البرنامج</h3>
+<ul>
+<li>اختبره بعدة مبالغ مختلفة.</li>
+<li>اختبر بقيم تعطي <b>صفراً</b> لكل فئة عملة ممكنة.</li>
+<li>اختبر بمبالغ قريبة من القيم القصوى مثل <b>0 و1 و98 و99</b>.</li>
+<li>واختبر بمبالغ قريبة من فئات العملات مثل <b>24 و25 و26</b>.</li>
+</ul>
+<h3>عوامل الزيادة والنقصان <span class="en">(Increment and Decrement)</span></h3>
+<ul>
+<li>تزيد (أو تنقص) قيمة المتغير بمقدار <b>1</b>، سهلة الاستخدام ومهم التعرف عليها.</li>
+<li>الزيادة: <code class="en">count++</code> أو <code class="en">++count</code>. النقصان: <code class="en">count--</code> أو <code class="en">--count</code>.</li>
+</ul>
+<pre>count++;  ++count;  count = count + 1;    // equivalent
+count--;  --count;  count = count - 1;    // equivalent</pre>
+<p><b>داخل التعبيرات:</b></p>
+<pre>int m = 4;
+int result = 3 * (++m);   // result = 15, m = 5
+
+int m = 4;
+int result = 3 * (m++);   // result = 12, m = 5</pre>
+</section>
+
+<section id="l3-string">
+<h2>٤. الـ String والمحارف</h2>
+<h3>الـ Class String</h3>
+<ul>
+<li>قيمة من النوع String هي <b>تسلسل محارف (sequence of characters)</b> يُعامَل كعنصر واحد. مثال: <span class="en">"Enter a whole number from 1 to 99."</span></li>
+</ul>
+<h3>ثوابت ومتغيرات String</h3>
+<pre>String greeting;
+greeting = "Hello!";
+// or
+String greeting = "Hello!";
+// or
+String greeting = new String("Hello!");
+
+System.out.println(greeting);</pre>
+<h3>دمج الـ Strings <span class="en">(Concatenation)</span></h3>
+<pre>String greeting = "Hello";
+String sentence;
+sentence = greeting + " officer";
+System.out.println(sentence);</pre>
+<ul>
+<li>يمكن دمج أي عدد من الـ strings باستخدام <b>+</b>.</li>
+<li>دمج String مع عدد صحيح:</li>
+</ul>
+<pre>String solution;
+solution = "The answer is " + 42;
+System.out.println(solution);      // The answer is 42</pre>
+<h3>دوال الـ String <span class="en">(String Methods)</span></h3>
+<ul>
+<li>كائن الـ String يخزن تسلسل محارف، والكائنات لها methods وبيانات.</li>
+<li><code class="en">length()</code> ترجع <b>عدد المحارف</b> في الـ String: <code class="en">int n = greeting.length();</code></li>
+<li>ترجع <span class="en">int</span>، فيمكن استدعاؤها في أي مكان يصح فيه int:</li>
+</ul>
+<pre>int count = command.length();
+System.out.println("Length is " + command.length());
+count = command.length() + 3;</pre>
+<h3>الشكل 2.4: فهارس الـ String <span class="en">(String Indices)</span></h3>
+<pre>Index:  0  1  2  3  4  5  6  7  8  9  10 11
+        J  a  v  a  _  i  s  _  f  u  n  .      ( _ = space )</pre>
+<ul>
+<li>المواضع <b>تبدأ من 0 وليس 1</b>: الحرف 'J' في <span class="en">"Java is fun."</span> في الموضع 0.</li>
+<li>الموضع يسمى <b>index</b>: الحرف 'f' في الجملة عند index <b>8</b>.</li>
+</ul>
+<h3>الشكل 2.5: بعض دوال الـ String (مع <span class="en">String s = "Java";</span>)</h3>
+<div class="tw"><table>
+<tr><th>Method</th><th>Return type</th><th class="l">مثال</th><th>الوصف</th></tr>
+<tr><td class="l">charAt(index)</td><td>char</td><td class="l">c = s.charAt(2); // c='v'</td><td>يرجع الحرف في الـ index المحدد (تبدأ من 0).</td></tr>
+<tr><td class="l">compareTo(a_string)</td><td>int</td><td class="l">i = s.compareTo("C++"); // i positive</td><td>يقارن الـ strings ترتيباً معجمياً (lexicographic، الحروف الكبيرة قبل الصغيرة). يرجع عدداً <b>سالباً</b> إذا كان هذا الـ string أولاً، و<b>صفراً</b> إذا تساويا، و<b>موجباً</b> إذا كان a_string أولاً.</td></tr>
+<tr><td class="l">concat(a_string)</td><td>String</td><td class="l">s2 = s.concat("rocks"); // "Javarocks"</td><td>يرجع string جديداً بدمج a_string، ويمكن استخدام + بدلاً منه.</td></tr>
+<tr><td class="l">equals(a_string)</td><td>boolean</td><td class="l">b = s.equals("Java"); // true</td><td>true إذا تساوى الـ stringان، وإلا false.</td></tr>
+<tr><td class="l">equalsIgnoreCase(a_string)</td><td>boolean</td><td class="l">b = s.equalsIgnoreCase("Java"); // true</td><td>مثل equals لكن يعتبر الحرف الكبير والصغير متساويين.</td></tr>
+<tr><td class="l">indexOf(a_string)</td><td>int</td><td class="l">i = s.indexOf("va"); // i = 2</td><td>يرجع index أول ظهور للـ substring، أو <b>-1</b> إذا لم يوجد.</td></tr>
+<tr><td class="l">lastIndexOf(a_string)</td><td>int</td><td class="l">i = s.lastIndexOf("a"); // i = 3</td><td>يرجع index آخر ظهور للـ substring، أو <b>-1</b> إذا لم يوجد.</td></tr>
+<tr><td class="l">length()</td><td>int</td><td class="l">i = s.length(); // i = 4</td><td>يرجع طول الـ string.</td></tr>
+<tr><td class="l">toLowerCase()</td><td>String</td><td class="l">s2 = s.toLowerCase(); // "java"</td><td>يرجع string جديداً بكل الحروف صغيرة، والأصلي لا يتغير.</td></tr>
+<tr><td class="l">toUpperCase()</td><td>String</td><td class="l">s2 = s.toUpperCase(); // "JAVA"</td><td>يرجع string جديداً بكل الحروف كبيرة، والأصلي لا يتغير.</td></tr>
+<tr><td class="l">replace(oldchar, newchar)</td><td>String</td><td class="l">s2 = s.replace('a','o'); // "Jovo"</td><td>يرجع string جديداً مع استبدال كل ظهور لـ oldchar بـ newchar.</td></tr>
+<tr><td class="l">substring(start)</td><td>String</td><td class="l">s2 = s.substring(2); // "va"</td><td>يرجع substring من index البداية إلى نهاية الـ string.</td></tr>
+<tr><td class="l">substring(start, end)</td><td>String</td><td class="l">s2 = s.substring(1,3); // "av"</td><td>يرجع substring من index البداية <b>حتى (دون تضمين)</b> index النهاية.</td></tr>
+<tr><td class="l">trim()</td><td>String</td><td class="l">s = " Java "; s2 = s.trim(); // "Java"</td><td>يرجع string جديداً بدون المسافات البيضاء في البداية والنهاية.</td></tr>
+</table></div>
+<h3>معالجة الـ String <span class="en">(String Processing)</span></h3>
+<ul>
+<li><b>لا توجد methods</b> تغيّر قيمة <b>كائن</b> String، لكن يمكنك تغيير قيمة <b>متغير</b> String.</li>
+</ul>
+<h3>برنامج StringDemo <span class="en">(Listing 2.4)</span></h3>
+<pre>public class StringDemo
+{
+    public static void main(String[] args)
+    {
+        String sentence = "Text processing is hard!";
+        int position = sentence.indexOf("hard");
+
+        System.out.println(sentence);
+        System.out.println("0123456789012345678901234");
+        System.out.println("The word \"hard\" starts at index "
+                           + position);
+
+        sentence = sentence.substring(0, position) + "easy!";
+        sentence = sentence.toUpperCase();
+        System.out.println("The changed string is:");
+        System.out.println(sentence);
+    }
+}</pre>
+<pre>Text processing is hard!
+0123456789012345678901234
+The word "hard" starts at index 19
+The changed string is:
+TEXT PROCESSING IS EASY!</pre>
+<h3>محارف الهروب <span class="en">(Escape Characters)</span></h3>
+<ul>
+<li>لطباعة <span class="en">"Java" refers to a language.</span> نحتاج إخبار المترجم أن علامات الاقتباس (") لا تشير لبداية أو نهاية الـ string بل تُطبَع:</li>
+</ul>
+<pre>System.out.println("\"Java\" refers to a language.");</pre>
+<div class="tw"><table>
+<tr><th>الرمز</th><th>المعنى</th></tr>
+<tr><td class="l">\"</td><td>Double quote</td></tr>
+<tr><td class="l">\'</td><td>Single quote</td></tr>
+<tr><td class="l">\\</td><td>Backslash</td></tr>
+<tr><td class="l">\n</td><td>New line: اذهب إلى بداية السطر التالي</td></tr>
+<tr><td class="l">\r</td><td>Carriage return: اذهب إلى بداية السطر الحالي</td></tr>
+<tr><td class="l">\t</td><td>Tab: أضف مسافة بيضاء حتى نقطة الـ tab التالية</td></tr>
+</table></div>
+<ul><li>كل escape sequence هو <b>محرف واحد</b> رغم أنه يُكتب برمزين.</li></ul>
+<pre>System.out.println("abc\\def");     // abc\def
+System.out.println("new\nline");    // new
+                                    // line
+char singleQuote = '\'';
+System.out.println(singleQuote);    // '</pre>
+<h3>مجموعة محارف Unicode</h3>
+<ul>
+<li>أغلب لغات البرمجة تستخدم مجموعة محارف <b>ASCII</b>.</li>
+<li>Java تستخدم <b>Unicode</b> التي تتضمن ASCII، وتشمل محارف من أبجديات كثيرة مختلفة (لكن غالباً لن تستخدمها).</li>
+</ul>
+</section>
+
+<section id="l3-io">
+<h2>٥. إدخال وإخراج Console</h2>
+<div class="box"><b>المحاور:</b> Screen Output، Keyboard Input.</div>
+<h3>الإخراج على الشاشة <span class="en">(Screen Output)</span></h3>
+<ul>
+<li><code class="en">System.out</code> كائن جزء من Java، و<code class="en">println()</code> إحدى الـ methods المتاحة له.</li>
+<li>عامل الدمج <b>+</b> مفيد عندما لا يتسع كل شيء في سطر واحد:</li>
+</ul>
+<pre>System.out.println("Lucky number = " + 13 +
+                   "Secret number = " + number);</pre>
+<ul>
+<li><b>لا تكسر السطر</b> إلا قبل عامل الدمج + أو بعده مباشرة.</li>
+<li>بديل: <code class="en">print()</code> (لا تنتقل لسطر جديد)، وتنتهي بـ <code class="en">println()</code>:</li>
+</ul>
+<pre>System.out.print("One, two,");
+System.out.print(" buckle my shoe.");
+System.out.println(" Three, four,");
+System.out.println(" shut the door.");</pre>
+<h3>إدخال لوحة المفاتيح <span class="en">(Keyboard Input)</span></h3>
+<ul>
+<li>توفره الـ class <b>Scanner</b> في الـ package <span class="en">java.util</span> (الـ package مكتبة classes).</li>
+<li>في بداية البرنامج: <code class="en">import java.util.Scanner;</code></li>
+<li>أنشئ كائن Scanner: <code class="en">Scanner keyboard = new Scanner(System.in)</code></li>
+<li>اقرأ البيانات:</li>
+</ul>
+<pre>int n1 = keyboard.nextInt();
+double d1 = keyboard.nextDouble();</pre>
+<h3>برنامج ScannerDemo <span class="en">(Listing 2.5)</span></h3>
+<pre>import java.util.Scanner;
+
+public class ScannerDemo
+{
+    public static void main(String[] args)
+    {
+        Scanner keyboard = new Scanner(System.in);
+
+        System.out.println("Enter two whole numbers");
+        System.out.println("separated by one or more spaces:");
+
+        int n1, n2;
+        n1 = keyboard.nextInt();
+        n2 = keyboard.nextInt();
+        System.out.println("You entered " + n1 + " and " + n2);
+
+        System.out.println("Next enter two numbers.");
+        System.out.println("A decimal point is OK.");
+
+        double d1, d2;
+        d1 = keyboard.nextDouble();
+        d2 = keyboard.nextDouble();
+        System.out.println("You entered " + d1 + " and " + d2);
+
+        System.out.println("Next enter two words:");
+
+        String s1, s2;
+        s1 = keyboard.next();
+        s2 = keyboard.next();
+        System.out.println("You entered \"" +
+                           s1 + "\" and \"" + s2 + "\"");
+
+        s1 = keyboard.nextLine();   // to get rid of '\n'
+
+        System.out.println("Next enter a line of text:");
+        s1 = keyboard.nextLine();
+        System.out.println("You entered: \"" + s1 + "\"");
+    }
+}</pre>
+<p>ناتج تجربة: إدخال <span class="en">42 43</span> ثم <span class="en">9.99 21</span> (يطبع 9.99 و 21.0) ثم كلمتين <span class="en">plastic spoons</span> ثم سطر نصي كامل.</p>
+<h3>الشكلان 2.7a و 2.7b: بعض دوال Scanner</h3>
+<div class="tw"><table>
+<tr><th>Method</th><th>الوصف</th></tr>
+<tr><td class="l">next()</td><td>يرجع String من المحارف التالية حتى (دون تضمين) أول delimiter. الـ delimiters الافتراضية هي المسافات البيضاء.</td></tr>
+<tr><td class="l">nextLine()</td><td>يقرأ <b>بقية سطر الإدخال الحالي</b> ويرجعه كـ String. المحرف '\n' يُقرأ ويُهمَل ولا يدخل في الـ String المرجَع.</td></tr>
+<tr><td class="l">nextInt()</td><td>يرجع الإدخال التالي كقيمة int.</td></tr>
+<tr><td class="l">nextDouble()</td><td>يرجع الإدخال التالي كقيمة double.</td></tr>
+<tr><td class="l">nextFloat()</td><td>يرجع الإدخال التالي كقيمة float.</td></tr>
+<tr><td class="l">nextLong()</td><td>يرجع الإدخال التالي كقيمة long.</td></tr>
+<tr><td class="l">nextByte()</td><td>يرجع الإدخال التالي كقيمة byte.</td></tr>
+<tr><td class="l">nextShort()</td><td>يرجع الإدخال التالي كقيمة short.</td></tr>
+<tr><td class="l">nextBoolean()</td><td>يرجع الإدخال التالي كقيمة boolean. القيمتان تُدخلان ككلمتي true و false، ويُسمح بأي توليفة من الحروف الكبيرة والصغيرة.</td></tr>
+<tr><td class="l">useDelimiter(Delimiter_Word);</td><td>يجعل الكلمة Delimiter_Word هي الـ delimiter الوحيد لفصل الإدخال؛ لن تعود المسافات وفواصل الأسطر delimiters إلا إن كانت جزءاً من الكلمة. (حالة بسيطة، وهناك طرق كثيرة أخرى لضبط الـ delimiters لا يغطيها الكتاب.)</td></tr>
+</table></div>
+<h3>تحذير: دالة <span class="en">nextLine()</span></h3>
+<ul>
+<li><code class="en">nextLine()</code> تقرأ <b>بقية السطر الحالي</b>، حتى لو كانت فارغة.</li>
+</ul>
+<pre>int n;
+String s1, s2;
+n = keyboard.nextInt();
+s1 = keyboard.nextLine();
+s2 = keyboard.nextLine();</pre>
+<div class="key">إذا أُدخل <b>42</b> في سطر ثم نص في السطر التالي: <b>n = 42</b>، لكن <b>s1 تكون الـ empty string</b> لأن nextLine قرأت بقية سطر الـ 42 (وهي فارغة)، وs2 تأخذ السطر التالي.</div>
+<h3>الـ String الفارغ <span class="en">(The Empty String)</span></h3>
+<ul>
+<li>الـ string يمكن أن يحتوي أي عدد من المحارف بما فيها <b>صفر</b>، ويسمى <b>empty string</b>.</li>
+<li>مفيد، ويمكن إنشاؤه بطرق عدة منها: <code class="en">String s3 = "";</code></li>
+</ul>
+</section>
+
+<section id="l3-style">
+<h2>٦. التوثيق والأسلوب <span class="en">(Documentation and Style)</span></h2>
+<div class="box"><b>المحاور:</b> Meaningful Names، Comments، Indentation، Named Constants.</div>
+<ul>
+<li>أغلب البرامج تُعدَّل مع الوقت لتلبية متطلبات جديدة، والبرامج السهلة القراءة والفهم سهلة التعديل.</li>
+<li>حتى لو سيُستخدم البرنامج مرة واحدة، لازم تقرأه لتصحح أخطاءه (debug).</li>
+</ul>
+<h3>أسماء متغيرات ذات معنى</h3>
+<ul>
+<li>اسم المتغير يجب أن <b>يوحي باستخدامه</b>.</li>
+<li>التزم بالاصطلاحات: حروف وأرقام فقط، و"افصل" الكلمات بحروف كبيرة (مثل <span class="en">taxRate</span>)، وابدأ المتغيرات بحرف صغير، وأسماء الـ classes بحرف كبير.</li>
+</ul>
+<h3>التعليقات <span class="en">(Comments)</span></h3>
+<ul>
+<li>أفضل البرامج <b>self-documenting</b>: أسلوب نظيف وأسماء مختارة جيداً.</li>
+<li>التعليقات تُكتب عند الحاجة لشرح البرنامج؛ مفيدة للمبرمج لكن <b>المترجم يتجاهلها</b>.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>النوع</th><th>الوصف</th><th class="l">مثال</th></tr>
+<tr><td class="l">//</td><td>كل شيء بعدها حتى نهاية السطر تعليق يتجاهله المترجم.</td><td class="l">double radius; //in centimeters</td></tr>
+<tr><td class="l">/* ... */</td><td>كل شيء بين الرمزين تعليق يتجاهله المترجم (يمتد لعدة أسطر).</td><td class="l">/* This program should only be used on alternate Thursdays */</td></tr>
+<tr><td class="l">/** ... */</td><td>تعليق <b>javadoc</b>، يمكن استخراجه تلقائياً من برنامج Java.</td><td class="l">/** method change requires the number of coins to be nonnegative */</td></tr>
+</table></div>
+<h3>متى نستخدم التعليقات؟</h3>
+<ul>
+<li>ابدأ كل ملف برنامج بتعليق توضيحي: ماذا يفعل البرنامج، واسم المؤلف، ومعلومات التواصل معه، وتاريخ آخر تعديل.</li>
+<li>اكتب فقط التعليقات التي سيحتاجها القارئ المتوقع لفهم الملف.</li>
+</ul>
+<h3>مثال: التعليقات والإزاحة <span class="en">(Listing 2.7)</span></h3>
+<pre>import java.util.Scanner;
+
+/**
+ Program to compute area of a circle.
+ Author: Jane Q. Programmer.
+ E-mail Address: janeq@somemachine.etc.etc.
+ Programming Assignment 2.
+ Last Changed: October 7, 2008.
+*/
+public class CircleCalculation
+{
+    public static void main(String[] args)
+    {
+        double radius; //in inches
+        double area;   //in square inches
+        Scanner keyboard = new Scanner(System.in);
+        System.out.println("Enter the radius of a circle in inches:");
+        radius = keyboard.nextDouble();
+        area = 3.14159 * radius * radius;
+        System.out.println("A circle of radius " + radius + " inches");
+        System.out.println("has an area of " + area + " square inches.");
+    }
+}</pre>
+<p>الناتج مع إدخال 2.5: <span class="en">A circle of radius 2.5 inches has an area of 19.6349375 square inches.</span> (الـ import يمكن وضعه بعد التعليق الكبير أيضاً، والكاتب يذكر أنه سيحسّن البرنامج لاحقاً في الفصل.)</p>
+<h3>الإزاحة <span class="en">(Indentation)</span></h3>
+<ul>
+<li>الإزاحة يجب أن توضح <b>التداخل (nesting)</b> بوضوح.</li>
+<li>خيار جيد: <b>أربع مسافات</b> لكل مستوى، وأن تكون <b>متسقة</b>.</li>
+<li>تُستخدم الإزاحة للسطر الثاني وما بعده من الجمل التي لا تتسع في سطر واحد.</li>
+<li>الإزاحة <b>لا تغيّر سلوك البرنامج</b>، لكنها تساعد القارئ البشري على فهم البنى المتداخلة.</li>
+</ul>
+<h3>استخدام الثوابت المسماة</h3>
+<ul>
+<li>لتجنب اللبس سمِّ الثوابت (والمتغيرات) دائماً: <code class="en">area = PI * radius * radius;</code> أوضح من <code class="en">area = 3.14159 * radius * radius;</code></li>
+<li>ضع الثوابت قرب بداية البرنامج.</li>
+<li>بمجرد تحديد قيمة الثابت (أو تغييرها في المحرر) تنعكس في كل البرنامج:</li>
+</ul>
+<pre>public static final double INTEREST_RATE = 6.65;</pre>
+<ul>
+<li>لو استُخدم literal مثل 6.65 بدلاً من ذلك، فكل ظهور يجب تغييره، مع خطر تغيير literal آخر له نفس القيمة <b>بالخطأ</b>.</li>
+</ul>
+<h3>تعريف الثوابت <span class="en">(Declaring Constants)</span></h3>
+<pre>public static final Variable_Type Variable_Name = Constant;
+
+public static final double PI = 3.14159;
+public static final String MOTTO = "The customer is always right.";</pre>
+<p>حسب الاصطلاح، تُستخدم <b>الحروف الكبيرة</b> لأسماء الثوابت.</p>
+</section>
+
+</div>
+<div class="lec" id="lec-l4" hidden>
+<section id="l4-if">
+<h2>١. جملة if-else <span class="en">(Flow of Control)</span></h2>
+<div class="box"><b>المحاور:</b> if-else، Boolean Expressions، مقارنة String، Nested if-else، Multibranch if-else، switch، Conditional Operator، exit.</div>
+<ul>
+<li><b>Flow of control</b> هو ترتيب تنفيذ البرنامج لأفعاله؛ كان تسلسلياً حتى الآن.</li>
+<li><b>Branching statement</b> يختار بين فعلين أو أكثر، و<b>loop statement</b> يكرر فعلاً حتى يتحقق شرط توقف.</li>
+<li>جملة <b>if-else</b> تختار بين فعلين محتملين:</li>
+</ul>
+<pre>if (Boolean_Expression)
+    Statement_1
+else
+    Statement_2</pre>
+<pre>if (balance &gt;= 0)
+    balance = balance + (INTEREST_RATE * balance) / 12;
+else
+    balance = balance - OVERDRAWN_PENALTY;</pre>
+<ul>
+<li>الشكل 3.2: تُقيَّم الـ Boolean_Expression؛ إن كانت <b>True</b> يُنفَّذ Statement_1، وإن كانت <b>False</b> يُنفَّذ Statement_2.</li>
+<li><b>Listing 3.1 (BankBalance):</b> الثوابت <span class="en">OVERDRAWN_PENALTY = 8.00</span> و<span class="en">INTEREST_RATE = 0.02</span> (2% سنوياً). ناتج 1: إدخال 505.67 فالرصيد الجديد 506.51278. ناتج 2: إدخال -15.53 فالرصيد الجديد -23.53.</li>
+</ul>
+<h3>الجمل المركبة <span class="en">(Compound Statements)</span></h3>
+<ul>
+<li>لتضمين عدة جمل في فرع واحد، ضعها بين أقواس <span class="en">{ }</span>؛ فتصبح <b>جملة مركبة واحدة</b> تُستخدم أينما تُستخدم الجملة العادية.</li>
+</ul>
+<pre>if (count &lt; 3)
+{
+    total = 0;
+    count = 0;
+}
+
+if (total &gt; 10)
+{
+    sum = sum + total;
+    total = 0;
+}</pre>
+<pre>{
+    Statement_1;
+    Statement_2;
+    ...
+}</pre>
+<h3>حذف جزء else</h3>
+<ul>
+<li>الشكل 3.3: <span class="en">if (Boolean_Expression) Statement</span>؛ إن كانت True يُنفَّذ Statement، وإن كانت False <b>يستمر البرنامج بالجملة التي بعد Statement</b>.</li>
+</ul>
+</section>
+
+<section id="l4-bool">
+<h2>٢. التعبيرات البولية <span class="en">(Boolean Expressions)</span></h2>
+<ul>
+<li>قيمة التعبير البولي إما <b>true</b> أو <b>false</b>. أمثلة: <code class="en">time &lt; limit</code>، <code class="en">balance &lt;= 0</code></li>
+</ul>
+<h3>عوامل المقارنة <span class="en">(Figure 3.4)</span></h3>
+<div class="tw"><table>
+<tr><th>الرمز الرياضي</th><th>الاسم</th><th>في Java</th><th class="l">أمثلة</th></tr>
+<tr><td>=</td><td>Equal to</td><td class="l">==</td><td class="l">balance == 0 ، answer == 'y'</td></tr>
+<tr><td>≠</td><td>Not equal to</td><td class="l">!=</td><td class="l">income != tax ، answer != 'y'</td></tr>
+<tr><td>&gt;</td><td>Greater than</td><td class="l">&gt;</td><td class="l">expenses &gt; income</td></tr>
+<tr><td>≥</td><td>Greater than or equal to</td><td class="l">&gt;=</td><td class="l">points &gt;= 60</td></tr>
+<tr><td>&lt;</td><td>Less than</td><td class="l">&lt;</td><td class="l">pressure &lt; max</td></tr>
+<tr><td>≤</td><td>Less than or equal to</td><td class="l">&lt;=</td><td class="l">expenses &lt;= income</td></tr>
+</table></div>
+<h3>AND ( &amp;&amp; )</h3>
+<ul>
+<li>الصيغة: <code class="en">(Sub_Expression_1) &amp;&amp; (Sub_Expression_2)</code>. الأقواس تُستخدم غالباً لتحسين القراءة.</li>
+<li>التعبير الأكبر <b>true فقط عندما يكون التعبيران الأصغر true</b>.</li>
+</ul>
+<pre>if ((score &gt; 0) &amp;&amp; (score &lt;= 100))
+    ...
+if ((pressure &gt; min) &amp;&amp; (pressure &lt; max))
+    System.out.println("Pressure is OK.");
+else
+    System.out.println("Warning: Pressure is out of range.");</pre>
+<div class="key"><b>غير مسموح:</b> <code class="en">if (0 &lt; score &lt;= 100)</code> و <code class="en">min &lt; pressure &lt; max</code> (الشريحة تضعها علامة Incorrect!).</div>
+<h3>OR ( || )</h3>
+<pre>if ((quantity &gt; 5) || (cost &lt; 10))
+    ...
+if ((salary &gt; expenses) || (savings &gt; expenses))
+    System.out.println("Solvent");
+else
+    System.out.println("Bankrupt");</pre>
+<ul>
+<li>الصيغة: <code class="en">(Sub_Expression_1) || (Sub_Expression_2)</code>. التعبير الأكبر true عندما يكون <b>أحد</b> التعبيرين الأصغر true، أو <b>كلاهما</b> true.</li>
+<li>الـ or في Java هو <b>inclusive or</b> (يسمح بأحدهما أو كليهما). أما <b>exclusive or</b> فيسمح بأحدهما <b>دون الآخر</b> فقط.</li>
+</ul>
+<h3>النفي <span class="en">( ! )</span></h3>
+<ul>
+<li>الصيغة: <code class="en">!(Boolean_Expression)</code>. مثال: <code class="en">(a || b) &amp;&amp; !(a &amp;&amp; b)</code> وهو الـ <b>exclusive or</b>.</li>
+</ul>
+<div class="tw"><table>
+<tr><th class="l">!(A Op B)</th><th class="l">يساوي (A Op B)</th></tr>
+<tr><td class="l">&lt;</td><td class="l">&gt;=</td></tr>
+<tr><td class="l">&lt;=</td><td class="l">&gt;</td></tr>
+<tr><td class="l">&gt;</td><td class="l">&lt;=</td></tr>
+<tr><td class="l">&gt;=</td><td class="l">&lt;</td></tr>
+<tr><td class="l">==</td><td class="l">!=</td></tr>
+<tr><td class="l">!=</td><td class="l">==</td></tr>
+</table></div>
+<p>(الشكل 3.5: تجنب عامل النفي.)</p>
+<h3>العوامل المنطقية <span class="en">(Figure 3.6)</span></h3>
+<div class="tw"><table>
+<tr><th>الاسم</th><th>الرمز</th><th class="l">مثال</th></tr>
+<tr><td>Logical and</td><td class="l">&amp;&amp;</td><td class="l">(sum &gt; min) &amp;&amp; (sum &lt; max)</td></tr>
+<tr><td>Logical or</td><td class="l">||</td><td class="l">(answer == 'y') || (answer == 'Y')</td></tr>
+<tr><td>Logical not</td><td class="l">!</td><td class="l">!(number &lt; 0)</td></tr>
+</table></div>
+<h3>جدول الشكل 3.7</h3>
+<div class="tw"><table>
+<tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>!(A)</th></tr>
+<tr><td>true</td><td>true</td><td>true</td><td>true</td><td>false</td></tr>
+<tr><td>true</td><td>false</td><td>false</td><td>true</td><td>false</td></tr>
+<tr><td>false</td><td>true</td><td>false</td><td>true</td><td>true</td></tr>
+<tr><td>false</td><td>false</td><td>false</td><td>false</td><td>true</td></tr>
+</table></div>
+</section>
+
+<section id="l4-str">
+<h2>٣. مقارنة الـ String</h2>
+<h3>استخدام == <span class="en">(Using ==)</span></h3>
+<ul>
+<li><b>==</b> مناسب لمقارنة عددين صحيحين أو محرفين: <code class="en">if (a == 3)</code> حيث a من نوع integer.</li>
+<li><b>==</b> غير مناسب لمقارنة <b>أعداد الفاصلة العائمة</b>؛ استخدم &lt; مع <b>tolerance</b> مناسبة: <code class="en">if (abs(b - c) &lt; epsilon)</code> حيث b وc وepsilon من نوع floating point.</li>
+<li><b>==</b> غير مناسب لمقارنة <b>الكائنات</b>: <code class="en">if (s1 == s2)</code> يحدد فقط هل s1 وs2 تشيران إلى <b>نفس موقع الذاكرة</b>. لو احتوى كل منهما نفس تسلسل المحارف لكن في موقعين مختلفين تكون <code class="en">(s1 == s2)</code> <b>false</b>.</li>
+</ul>
+<h3>equals و equalsIgnoreCase</h3>
+<ul>
+<li>لاختبار تساوي كائنات String استخدم <code class="en">s1.equals(s2)</code> أو <code class="en">s2.equals(s1)</code>. وللتساوي مع تجاهل حالة الأحرف: <code class="en">"Hello".equalsIgnoreCase("hello")</code></li>
+<li>الصيغة: <code class="en">String.equals(Other_String)</code> و <code class="en">String.equalsIgnoreCase(Other_String)</code></li>
+<li><b>Listing 3.2 (StringEqualityDemo):</b> يقرأ سطرين بـ <code class="en">nextLine()</code> ثم يختبر <code class="en">s1.equals(s2)</code> و <code class="en">s2.equals(s1)</code> (الاستدعاءان متكافئان) ثم <code class="en">s1.equalsIgnoreCase(s2)</code>. مع إدخال <span class="en">Java is not coffee.</span> و <span class="en">Java is NOT COFFEE.</span> الناتج: السطران غير متساويين (مرتين)، ثم "But the lines are equal, ignoring case."</li>
+</ul>
+<h3>الترتيب المعجمي <span class="en">(Lexicographic Order)</span></h3>
+<ul>
+<li>يشبه الترتيب الأبجدي لكنه مبني على ترتيب المحارف في <b>ASCII (وUnicode)</b>: كل <b>الأرقام قبل الأحرف</b>، وكل <b>الأحرف الكبيرة قبل الصغيرة</b>.</li>
+<li>يمكن مقارنة Strings الأبجدية بـ <code class="en">compareTo</code> مع <code class="en">toUpperCase</code> أو <code class="en">toLowerCase</code>:</li>
+</ul>
+<pre>String s1 = "Hello";
+String lowerS1 = s1.toLowerCase();
+String s2 = "hello";
+if (s1.compareTo(s2)) == 0
+    System.out.println("Equal!");</pre>
+<div class="key"><b>ملاحظة:</b> الشريحة كتبت الشرط هكذا (قوس زائد)، والصحيح <code class="en">if (s1.compareTo(s2) == 0)</code>.</div>
+<ul>
+<li><code class="en">String_1.compareTo(String_2)</code> يرجع: <b>عدداً سالباً</b> إن سبق String_1 الـ String_2، و<b>صفراً</b> إن تساويا، و<b>عدداً موجباً</b> إن سبق String_2 الـ String_1.</li>
+</ul>
+</section>
+
+<section id="l4-nest">
+<h2>٤. Nested و Multibranch if-else</h2>
+<h3>Nested if-else</h3>
+<ul>
+<li>جملة if-else قد تحتوي أي نوع جمل، ومنها if-else أخرى: داخل جزء "if"، أو داخل جزء "else"، أو داخل الجزأين.</li>
+</ul>
+<pre>if (Boolean_Expression_1)
+   if (Boolean_Expression_2)
+      Statement_1
+   else
+      Statement_2
+else
+   if (Boolean_Expression_3)
+      Statement_3
+   else
+      Statement_4;</pre>
+<ul>
+<li>كل <b>else</b> يُقرَن بـ<b>أقرب if لم يُقرَن بعد</b>.</li>
+<li>الإزاحة الصحيحة توضح أي if يتبع أي else، والأقواس تُستخدم كالأقواس الرياضية لتجميع الجمل.</li>
+<li>شكلان مختلفان قليلاً:</li>
+</ul>
+<pre>First Form                      Second Form
+if (a &gt; b)                      if (a &gt; b)
+{                                   if (c &gt; d)
+    if (c &gt; d)                          e = f
+        e = f                       else
+}                                       g = h;
+else                            // oops
+    g = h;</pre>
+<h3>Multibranch if-else</h3>
+<pre>if (Boolean_Expression_1)
+    Statement_1
+else if (Boolean_Expression_2)
+    Statement_2
+else if (Boolean_Expression_3)
+    Statement_3
+else if ...
+else
+    Default_Statement</pre>
+<ul>
+<li>الشكل 3.8: تُقيَّم Boolean_Expression_1 ثم 2 ... ثم n بالتتابع؛ أول تعبير true يُنفَّذ فعله، وإن لم يتحقق أي منها يُنفَّذ <b>Default_Action</b>.</li>
+<li><b>Listing 3.3 (Grader):</b> يقرأ <span class="en">score</span> (int) ويحدد <span class="en">grade</span> (char). مع إدخال 85 الناتج: <span class="en">Score = 85</span> و <span class="en">Grade = B</span>.</li>
+</ul>
+<pre>if (score &gt;= 90)
+    grade = 'A';
+else if (score &gt;= 80)
+    grade = 'B';
+else if (score &gt;= 70)
+    grade = 'C';
+else if (score &gt;= 60)
+    grade = 'D';
+else
+    grade = 'F';</pre>
+<ul>
+<li>الكود المكافئ (شريحة ثانية) يكرر الشروط صراحة:</li>
+</ul>
+<pre>if (score &gt;= 90)
+    grade = 'A';
+else if ((score &gt;= 80) &amp;&amp; (score &lt; 90))
+    grade = 'B';
+else if ((score &gt;= 70) &amp;&amp; (score &lt; 80))
+    grade = 'C';
+else if ((score &gt;= 60) &amp;&amp; (score &lt; 70))
+    grade = 'D';
+else
+    grade = 'F';</pre>
+<h3>دراسة حالة: Body Mass Index</h3>
+<ul>
+<li>الـ BMI يُستخدم لتقدير خطر المشكلات المتعلقة بالوزن. <b>BMI = mass / height²</b> (الكتلة بالكيلوغرام، الطول بالمتر).</li>
+</ul>
+<div class="tw"><table>
+<tr><th>BMI</th><th>التقييم</th></tr>
+<tr><td class="l">BMI &lt; 18.5</td><td>Underweight</td></tr>
+<tr><td class="l">18.5 ≤ BMI &lt; 25</td><td>Normal weight</td></tr>
+<tr><td class="l">25 ≤ BMI &lt; 30</td><td>Overweight</td></tr>
+<tr><td class="l">30 ≤ BMI</td><td>Obese</td></tr>
+</table></div>
+<ul>
+<li><b>الخوارزمية:</b> أدخل الطول بالأقدام والبوصات والوزن بالباوند، حوّل إلى أمتار وكيلوغرامات (<span class="en">1 lb = 2.2 kg</span> و <span class="en">1 inch = 0.254 meters</span>)، احسب الـ BMI، ثم اطبع الخطر الصحي بجمل if.</li>
+<li><b>Listing 3.4 (BMI):</b> المتغيرات <span class="en">int pounds, feet, inches</span> و <span class="en">double heightMeters, mass, BMI</span>.</li>
+</ul>
+<pre>heightMeters = ((feet * 12) + inches) * 0.0254;
+mass = (pounds / 2.2);
+BMI = mass / (heightMeters * heightMeters);
+System.out.println("Your BMI is " + BMI);
+System.out.print("Your risk category is ");
+if (BMI &lt; 18.5)
+    System.out.println("Underweight.");
+else if (BMI &lt; 25)
+    System.out.println("Normal weight.");
+else if (BMI &lt; 30)
+    System.out.println("Overweight.");
+else System.out.println("Obese.");</pre>
+<p>ناتج تجربة: وزن 150 وطول <span class="en">5 5</span> يعطي <span class="en">Your BMI is 25.013498117367398</span> و <span class="en">Your risk category is Overweight.</span></p>
+</section>
+
+<section id="l4-misc">
+<h2>٥. Conditional Operator و exit و boolean</h2>
+<h3>العامل الشرطي <span class="en">(Conditional Operator)</span></h3>
+<pre>if (n1 &gt; n2)
+    max = n1;
+else
+    max = n2;
+// can be written as
+max = (n1 &gt; n2) ? n1 : n2;
+res = (num1 &gt; num2) ? (num1 + num2) : (num1 - num2);</pre>
+<ul>
+<li>الرمزان <b>?</b> و <b>:</b> معاً يسميان <b>conditional operator</b> أو <b>ternary operator</b>. مفيد مع <code class="en">print</code> و <code class="en">println</code>:</li>
+</ul>
+<pre>System.out.print("You worked " +
+    ((hours &gt; 1) ? "hours" ; "hour"));</pre>
+<div class="key"><b>ملاحظة:</b> الشريحة كتبت <code class="en">;</code> بدل <code class="en">:</code> بين "hours" و "hour"، والصحيح <code class="en">:</code>.</div>
+<h3>الدالة exit</h3>
+<ul>
+<li>أحياناً يصبح استمرار البرنامج بلا معنى؛ يُنهى البرنامج بشكل طبيعي بـ <code class="en">System.exit(0)</code>.</li>
+</ul>
+<pre>if (numberOfWinners == 0)
+{
+    System.out.println("Error: Dividing by zero.");
+    System.exit(0);
+}
+else
+{
+    oneShare = payoff / numberOfWinners;
+    System.out.println("Each winner will receive $" + oneShare);
+}</pre>
+<h3>النوع boolean</h3>
+<ul>
+<li>نوع أولي له قيمتان فقط: <b>true</b> و <b>false</b>. المتغيرات البولية تجعل البرنامج أسهل قراءة: <code class="en">if (systemsAreOK)</code> بدل <code class="en">if((temperature &lt;= 100) &amp;&amp; (thrust &gt;= 12000) &amp;&amp; (cabinPressure &gt; 30) &amp;&amp; ...)</code></li>
+<li>المتغيرات والثوابت والتعبيرات من نوع boolean كلها تُقيَّم إلى true أو false، ويمكن إسناد قيمة تعبير بولي لمتغير:</li>
+</ul>
+<pre>boolean isPositive = (number &gt; 0);
+...
+if (isPositive) ...</pre>
+<ul>
+<li><b>تسمية المتغيرات البولية:</b> اختر أسماء مثل <span class="en">isPositive</span> أو <span class="en">systemsAreOk</span>، وتجنب أسماء مثل <span class="en">numberSign</span> أو <span class="en">systemStatus</span>.</li>
+</ul>
+<h3>إدخال وإخراج القيم البولية</h3>
+<pre>boolean booleanVar = false;
+System.out.println(booleanVar);
+System.out.println("Enter a boolean value:");
+Scanner keyboard = new Scanner(System.in);
+booleanVar = keyboard.nextBoolean();
+System.out.println("You entered " + booleanVar);</pre>
+<p>الحوار: يطبع <span class="en">false</span>، ثم <span class="en">Enter a boolean value:</span> فيدخل المستخدم <span class="en">true</span>، ثم يطبع <span class="en">true</span> و <span class="en">You entered true</span>.</p>
+<h3>قواعد الأسبقية <span class="en">(Precedence Rules)</span></h3>
+<ul>
+<li>استخدم الأقواس لتحديد ترتيب العمليات. إن حُذفت الأقواس يتحدد الترتيب بقواعد الأسبقية: العمليات <b>الأعلى أسبقية تُنفَّذ قبل الأدنى</b>، والمتساوية تُنفَّذ <b>من اليسار لليمين</b> (عدا العمليات الأحادية unary فمن اليمين لليسار).</li>
+</ul>
+<div class="tw"><table>
+<tr><th>الترتيب</th><th>العوامل</th></tr>
+<tr><td>الأول (الأعلى)</td><td class="l">unary: +, -, ++, --, !</td></tr>
+<tr><td>الثاني</td><td class="l">binary arithmetic: *, /, %</td></tr>
+<tr><td>الثالث</td><td class="l">binary arithmetic: +, -</td></tr>
+<tr><td>الرابع</td><td class="l">&lt;, &gt;, &lt;=, &gt;=</td></tr>
+<tr><td>الخامس</td><td class="l">==, !=</td></tr>
+<tr><td>السادس</td><td class="l">&amp;</td></tr>
+<tr><td>السابع</td><td class="l">|</td></tr>
+<tr><td>الثامن</td><td class="l">&amp;&amp;</td></tr>
+<tr><td>التاسع (الأدنى)</td><td class="l">||</td></tr>
+</table></div>
+<p>تمرين الشريحة: بأي ترتيب تُنفَّذ العمليات في <code class="en">score &lt; min/2 - 10 || score &gt; 90</code>؟ الجواب بإضافة الأقواس خطوة خطوة:</p>
+<pre>score &lt; min/2 - 10 || score &gt; 90
+score &lt; (min/2) - 10 || score &gt; 90
+score &lt; ((min/2) - 10) || score &gt; 90
+(score &lt; ((min/2) - 10)) || score &gt; 90
+(score &lt; ((min/2) - 10)) || (score &gt; 90)</pre>
+<h3>التحقق من المدخلات <span class="en">(Input Validation)</span></h3>
+<ul>
+<li>تحقق أن المدخلات ضمن مدى صالح ومعقول. مثال برنامج يحول feet إلى inches:</li>
+</ul>
+<pre>int feet = keyboard.nextInt();
+int inches = feet * 12;</pre>
+<ul>
+<li>ماذا لو أدخل المستخدم رقماً سالباً؟ أو قيمة غير معقولة مثل 100؟ أو رقماً أكبر مما يخزنه int (2,147,483,647)؟ الحل بالتحقق من المعقولية:</li>
+</ul>
+<pre>int feet = keyboard.nextInt();
+if ((feet &gt;= 0) &amp;&amp; (feet &lt; 10))
+{
+    int inches = feet * 12;
+    ...
+}</pre>
+</section>
+
+<section id="l4-switch">
+<h2>٦. جملة switch و Enumerations</h2>
+<ul>
+<li><b>switch</b> هي تفرع متعدد يقرر بناءً على تعبير <b>integral</b> (عدد صحيح أو محرف). Java 7 تسمح بتعبيرات <b>String</b>.</li>
+<li>تبدأ بالكلمة switch يليها التعبير بين أقواس ويسمى <b>controlling expression</b>.</li>
+<li>تتبعها قائمة cases بين أقواس. كل case = الكلمة <b>case</b> + ثابت يسمى <b>case label</b> + نقطتان <b>:</b> + قائمة جمل. تُبحث القائمة عن case label يطابق الـ controlling expression.</li>
+<li>يُنفَّذ الفعل المرتبط بالـ label المطابق. وإن لم يوجد تطابق يُنفَّذ الـ case المسمى <b>default</b>. الـ default <b>اختياري لكن موصى به</b> حتى لو طبع رسالة فقط. <b>تكرار case labels غير مسموح</b>.</li>
+</ul>
+<pre>switch (Controlling_Expression)
+{
+    case Case_Label:
+        Statement(s);
+        break;
+    case Case_Label:
+    ...
+    default:
+    ...
+}</pre>
+<ul>
+<li>الفعل لكل case ينتهي عادة بـ <b>break</b>. وهي اختيارية، وتمنع النظر في بقية الـ cases. والـ controlling expression يمكن أن يكون أي شيء يُقيَّم إلى نوع integral.</li>
+<li><b>Listing 3.5 (MultipleBirths):</b> يقرأ <span class="en">numberOfBabies</span> ويستخدم <span class="en">switch (numberOfBabies)</span> مع <span class="en">case 1</span> (Congratulations.)، <span class="en">case 2</span> (Wow. Twins.)، <span class="en">case 3</span> (Wow. Triplets.)، و<span class="en">case 4</span> بلا break ليسقط إلى <span class="en">case 5</span> (يطبع <span class="en">Unbelievable; N babies.</span>)، و<span class="en">default</span> (I don't believe you.). نواتج: 1 → Congratulations. | 3 → Wow. Triplets. | 4 → Unbelievable; 4 babies. | 6 → I don't believe you.</li>
+</ul>
+<pre>switch (eggGrade)
+{
+    case 'A':
+    case 'a':
+        System.out.println("Grade A");
+        break;
+    case 'C':
+    case 'c':
+        System.out.println("Grade C");
+        break;
+    default:
+        System.out.println("We only buy grade A and grade C.");
+        break;
+}</pre>
+<h3>Enumerations</h3>
+<ul>
+<li>عند الحاجة لحصر محتوى متغير بقيم معينة. الـ <b>enumeration</b> يسرد القيم التي يمكن للمتغير أخذها:</li>
+</ul>
+<pre>enum MovieRating {E, A, B}
+MovieRating rating;
+rating = MovieRating.A;</pre>
+<ul>
+<li>يمكن استخدامه في switch:</li>
+</ul>
+<pre>switch (rating)
+{
+    case E: //Excellent
+        System.out.println("You must see this movie!");
+        break;
+    case A: //Average
+        System.out.println("This movie is OK, but not great.");
+        break;
+    case B: // Bad
+        System.out.println("Skip it!");
+        break;
+    default:
+        System.out.println("Something is wrong.");
+}</pre>
+<ul>
+<li>خيار أفضل لأسماء ثوابت وصفية:</li>
+</ul>
+<pre>enum MovieRating
+    {EXCELLENT, AVERAGE, BAD}
+rating = MovieRating.AVERAGE;
+
+case EXCELLENT: ...</pre>
+</section>
+</div>
+<div class="lec" id="lec-l5" hidden>
+<section id="l5-intro">
+<h2>١. مقدمة Loops</h2>
+<div class="box"><b>الأهداف:</b> تصميم loop، استخدام while وdo وfor، استخدام for-each مع enumerations، استخدام assertion checks، استخدام التكرار في برنامج graphics، واستخدام fillText لعرض نص في برنامج graphics.</div>
+<div class="box"><b>المحاور:</b> while، do-while، for، ثم Programming with Loops: Loop Body، Initializing Statements، Controlling Loop Iterations، break وcontinue، Loop Bugs، Tracing Variables، Assertion checks.</div>
+<ul>
+<li>الجزء من البرنامج الذي يكرر جملة أو مجموعة جمل يسمى <b>loop</b>. والجملة أو المجموعة المكررة تسمى <b>body</b> الـ loop.</li>
+<li>مثال استخدام: حساب درجات كل طالب في صف.</li>
+<li>لازم وجود <b>وسيلة للخروج</b> من الـ loop.</li>
+</ul>
+</section>
+
+<section id="l5-while">
+<h2>٢. جملة while</h2>
+<ul>
+<li>تسمى أيضاً while loop. تكرر الـ body <b>ما دام الـ controlling boolean expression true</b>.</li>
+<li>عادة يحتوي الـ body فعلاً يجعل التعبير <b>يصبح false</b> في النهاية.</li>
+</ul>
+<pre>while (Boolean_Expression)
+    Body_Statement
+// or
+while (Boolean_Expression)
+{
+    First_Statement
+    Second_Statement
+    ...
+}</pre>
+<ul>
+<li><b>Listing 4.1 (WhileDemo):</b> يقرأ <span class="en">number</span> ثم يطبع الأعداد من 1 حتى number:</li>
+</ul>
+<pre>count = 1;
+while (count &lt;= number)
+{
+    System.out.print(count + ", ");
+    count++;
+}
+System.out.println();
+System.out.println("Buckle my shoe.");</pre>
+<p>النواتج: إدخال 2 يطبع <span class="en">1, 2,</span> ثم <span class="en">Buckle my shoe.</span> | إدخال 3 يطبع <span class="en">1, 2, 3,</span> ثم <span class="en">Buckle my shoe.</span> | إدخال 0 يطبع <span class="en">Buckle my shoe.</span> فقط (<b>الـ body يُكرَّر صفر مرة</b>).</p>
+<ul>
+<li>الشكلان 4.1 و 4.2: يبدأ، يقيّم الشرط (count &lt;= number)؛ <b>True</b> فينفذ الـ body ثم يعود لتقييم الشرط، و<b>False</b> فينتهي الـ loop (End loop).</li>
+</ul>
+</section>
+
+<section id="l5-do">
+<h2>٣. جملة do-while</h2>
+<ul>
+<li>تسمى أيضاً do-while loop. تشبه while إلا أن الـ body <b>يُنفَّذ مرة واحدة على الأقل</b>.</li>
+</ul>
+<pre>do
+    Body_Statement
+while (Boolean_Expression);</pre>
+<div class="key"><b>لا تنسَ الفاصلة المنقوطة</b> بعد while في do-while!</div>
+<ul>
+<li>الخطوات: يُنفَّذ الـ body أولاً، ثم يُفحص التعبير البولي، وما دام true يُنفَّذ الـ loop مرة أخرى، وإن كان false يُخرَج منه.</li>
+<li>الـ while المكافئ: كرر الجمل <b>Statement(s)_S1</b> مرة قبل الـ loop ثم <span class="en">while (Boolean_Condition) Statement(s)_S1</span>.</li>
+<li><b>Listing 4.2 (DoWhileDemo):</b></li>
+</ul>
+<pre>count = 1;
+do
+{
+    System.out.print(count + ", ");
+    count++;
+} while (count &lt;= number);
+System.out.println();
+System.out.println("Buckle my shoe.");</pre>
+<p>النواتج: إدخال 2 يطبع <span class="en">1, 2,</span> | إدخال 3 يطبع <span class="en">1, 2, 3,</span> | إدخال 0 يطبع <span class="en">1,</span> ثم Buckle my shoe. (<b>الـ body يُنفَّذ مرة على الأقل دائماً</b>).</p>
+<ul>
+<li>الشكلان 4.3 و 4.4: يبدأ بتنفيذ الـ Body أولاً، ثم يقيّم التعبير؛ True يعود لتنفيذ الـ Body، وFalse ينهي الـ loop.</li>
+</ul>
+</section>
+
+<section id="l5-bug">
+<h2>٤. مثال برمجي: Bug Infestation</h2>
+<ul>
+<li><b>المعطيات:</b> حجم الصرصور الواحد <span class="en">0.002</span> قدم مكعب، عدد الصراصير الابتدائي، معدل الزيادة <span class="en">95%</span> في الأسبوع، حجم البيت.</li>
+<li><b>المطلوب:</b> عدد الأسابيع حتى يتجاوز الحجم سعة البيت، وعدد الصراصير وحجمها.</li>
+<li><b>الخوارزمية (مسودة):</b> 1) احصل على حجم البيت. 2) احصل على العدد الابتدائي للصراصير. 3) احسب عدد الأسابيع حتى يمتلئ البيت. 4) اعرض النتائج.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>المتغير</th><th>الوصف</th></tr>
+<tr><td class="l">GROWTH_RATE</td><td>معدل النمو الأسبوعي (ثابت 0.95)</td></tr>
+<tr><td class="l">ONE_BUG_VOLUME</td><td>حجم صرصور متوسط (ثابت 0.002)</td></tr>
+<tr><td class="l">houseVolume</td><td>حجم البيت</td></tr>
+<tr><td class="l">startPopulation</td><td>العدد الابتدائي للصراصير</td></tr>
+<tr><td class="l">countWeeks</td><td>عداد الأسابيع</td></tr>
+<tr><td class="l">Population</td><td>العدد الحالي للصراصير</td></tr>
+<tr><td class="l">totalBugVolume</td><td>الحجم الكلي لكل الصراصير</td></tr>
+<tr><td class="l">newBugs</td><td>عدد الصراصير الذي فُقس هذا الأسبوع</td></tr>
+<tr><td class="l">newBugVolume</td><td>حجم الصراصير الجديدة</td></tr>
+</table></div>
+<ul>
+<li><b>Listing 4.3 (BugTrouble):</b> الثوابت <span class="en">public static final double GROWTH_RATE = 0.95;</span> //95% per week و <span class="en">ONE_BUG_VOLUME = 0.002;</span> //cubic feet. المتغيرات في main: <span class="en">double houseVolume</span>، <span class="en">int startPopulation</span>، <span class="en">int countWeeks = 0</span>، <span class="en">double population = startPopulation</span>، <span class="en">double totalBugVolume = population * ONE_BUG_VOLUME</span>، <span class="en">double newBugs, newBugVolume</span>. الـ loop:</li>
+</ul>
+<pre>while (totalBugVolume &lt; houseVolume)
+{
+    newBugs = population * GROWTH_RATE;
+    newBugVolume = newBugs * ONE_BUG_VOLUME;
+    population = population + newBugs;
+    totalBugVolume = totalBugVolume + newBugVolume;
+    countWeeks++;
+}</pre>
+<ul>
+<li>بعدها يطبع النتائج، ويستخدم <span class="en">(int)population</span> و <span class="en">(int)totalBugVolume</span> (الـ <span class="en">(int)</span> هو type cast كما في الفصل 2) وينتهي بـ <span class="en">Better call Debugging Experts Inc.</span></li>
+<li>ناتج تجربة: بيت 20000 قدم مكعب و 100 صرصور: بعد <b>18 أسبوعاً</b> يمتلئ البيت بـ <b>16619693</b> صرصور، حجمها <b>33239</b> قدم مكعب.</li>
+</ul>
+</section>
+
+<section id="l5-inf">
+<h2>٥. Infinite Loops و Nested Loops</h2>
+<h3>الحلقات اللانهائية <span class="en">(Infinite Loops)</span></h3>
+<ul>
+<li>الـ loop الذي يتكرر دون أن ينتهي يسمى <b>infinite loop</b>.</li>
+<li>إن لم يصبح الـ controlling boolean expression false أبداً فإن while أو do-while تتكرر بلا نهاية.</li>
+<li>في مثال Bug Infestation: معدل نمو <b>سالب</b> يجعل totalBugVolume دائماً أقل من houseVolume فلا ينتهي الـ loop.</li>
+</ul>
+<h3>الحلقات المتداخلة <span class="en">(Nested Loops)</span></h3>
+<ul>
+<li>الـ body قد يحتوي أي نوع جمل، ومنها loop أخرى.</li>
+<li>في المثال: متوسط الدرجات حُسب بـ while، وهذا الـ while وُضع داخل do-while ليتكرر الحساب لمجموعات درجات أخرى.</li>
+<li><b>Listing 4.4 (ExamAverager):</b> يحسب متوسط درجات (غير سالبة) ويكرر لامتحانات أخرى حتى يقول المستخدم توقف.</li>
+</ul>
+<pre>double sum;
+int numberOfStudents;
+double next;
+String answer;
+Scanner keyboard = new Scanner(System.in);
+do
+{
+    System.out.println();
+    System.out.println("Enter all the scores to be averaged.");
+    System.out.println("Enter a negative number after");
+    System.out.println("you have entered all the scores.");
+    sum = 0;
+    numberOfStudents = 0;
+    next = keyboard.nextDouble();
+    while (next &gt;= 0)
+    {
+        sum = sum + next;
+        numberOfStudents++;
+        next = keyboard.nextDouble();
+    }
+    if (numberOfStudents &gt; 0)
+        System.out.println("The average is " +
+                           (sum / numberOfStudents));
+    else
+        System.out.println("No scores to average.");
+    System.out.println("Want to average another exam?");
+    System.out.println("Enter yes or no.");
+    answer = keyboard.next();
+} while (answer.equalsIgnoreCase("yes"));</pre>
+<p>ناتج تجربة: إدخال 100 90 100 90 -1 يعطي <span class="en">The average is 95.0</span>. يجيب yes، ثم 90 70 80 -1 يعطي <span class="en">The average is 80.0</span>. يجيب no فينتهي. (أول سطرين من main في الشريحة مقتطعان: يطبعان <span class="en">This program computes the average of</span> و <span class="en">a list of (nonnegative) exam scores.</span> كما في الـ Sample Output.)</p>
+</section>
+
+<section id="l5-for">
+<h2>٦. جملة for و for-each</h2>
+<ul>
+<li>تنفذ الـ body <b>عدداً محدداً من المرات</b>. مثال:</li>
+</ul>
+<pre>for (count = 1; count &lt; 3; count++)
+    System.out.println(count);</pre>
+<pre>for (Initialization, Condition, Update)
+    Body_Statement</pre>
+<ul>
+<li>الـ Body_Statement إما جملة بسيطة أو مركبة بين <span class="en">{}</span>. والـ while المكافئ:</li>
+</ul>
+<pre>Initialization
+while (Condition)
+    Body_Statement_Including_Update</pre>
+<ul>
+<li><b>Listing 4.5 (ForDemo):</b></li>
+</ul>
+<pre>for (countDown = 3; countDown &gt;= 0; countDown--)
+{
+    System.out.println(countDown);
+    System.out.println("and counting.");
+}
+System.out.println("Blast off!");</pre>
+<p>الناتج: 3 ثم and counting. ثم 2 ثم and counting. ثم 1 ثم and counting. ثم 0 ثم and counting. ثم <span class="en">Blast off!</span></p>
+<ul>
+<li>الشكلان 4.5 و 4.6: ينفذ <span class="en">Initializing_Action</span> مرة، ثم يقيّم الـ Boolean_Expression؛ True ينفذ الـ Body ثم <span class="en">Update_Action</span> ثم يعود للتقييم، وFalse ينهي الـ loop.</li>
+<li>يمكن تعريف متغيرات داخل for، والمتغير <b>local للـ loop</b>:</li>
+</ul>
+<pre>int sum = 0;
+for (int n = 1 ; n &lt;= 10 ; n++)
+    sum = sum + n * n;</pre>
+<ul>
+<li>الفاصلة تفصل بين عدة initializations. تسمح بتعبير بولي <b>واحد فقط</b> لكنه قد يتكون من <span class="en">&amp;&amp;</span> و <span class="en">||</span> و <span class="en">!</span>. وتُسمح عدة update actions:</li>
+</ul>
+<pre>for (n = 1, product = 1; n &lt;= 10; n++)
+    product = product * n;
+
+for (n = 1, product = 1; n &lt;= 10;
+     product = product * n, n++);</pre>
+<h3>for-each</h3>
+<ul>
+<li>يمكن المرور على قيم enumeration:</li>
+</ul>
+<pre>enum Suit {CLUBS, DIAMONDS, HEARTS, SPADES}
+for (Suit nextSuit : Suit.values())
+    System.out.print(nextSuit + " ");
+System.out.println();</pre>
+</section>
+
+<section id="l5-prog">
+<h2>٧. Programming with Loops</h2>
+<h3>جسم الـ loop <span class="en">(The Loop Body)</span></h3>
+<ul>
+<li>لتصميم الـ body اكتب الأفعال التي يجب على الكود إنجازها، ثم ابحث عن <b>نمط متكرر</b>. النمط لا يلزم أن يبدأ بأول فعل. والنمط المتكرر يشكل body الـ loop. وبعض الأفعال قد تُنفَّذ <b>بعد</b> توقف النمط عن التكرار.</li>
+</ul>
+<h3>جمل التهيئة <span class="en">(Initializing Statements)</span></h3>
+<ul>
+<li>بعض المتغيرات تحتاج قيمة <b>قبل</b> بدء الـ loop، وأحياناً تتحدد بما يجب أن يحدث بعد تكرار واحد. غالباً القيمة الابتدائية صفر أو واحد، لكن ليس دائماً. متغيرات أخرى تأخذ قيمها فقط أثناء التكرار.</li>
+</ul>
+<h3>التحكم في عدد التكرارات</h3>
+<ul>
+<li>إن كان عدد التكرارات معروفاً قبل بدء الـ loop فهو <b>count-controlled loop</b> (استخدم for).</li>
+<li>سؤال المستخدم قبل كل تكرار هل حان وقت الإنهاء يسمى <b>ask-before-iterating</b>؛ مناسب لعدد صغير من التكرارات (استخدم while أو do-while).</li>
+<li>للقوائم الكبيرة تُستخدم <b>sentinel value</b> للإشارة لنهاية القائمة، ويجب أن تختلف عن كل المدخلات الممكنة الأخرى. مثلاً رقم سالب بعد قائمة طويلة من درجات غير سالبة (مثل 90، 0، 10، -1).</li>
+</ul>
+<pre>int next = keyboard.nextInt();
+while (next &gt;= 0)
+{
+    Process_The_Score
+    next = keyboard.nextInt();
+}</pre>
+<ul>
+<li><b>Listing 4.6 (BooleanDemo):</b> استخدام متغير boolean لإنهاء الـ loop:</li>
+</ul>
+<pre>int sum = 0;
+boolean areMore = true;
+Scanner keyboard = new Scanner(System.in);
+while (areMore)
+{
+    int next = keyboard.nextInt();
+    if (next &lt; 0)
+        areMore = false;
+    else
+        sum = sum + next;
+}
+System.out.println("The sum of the numbers is " + sum);</pre>
+<p>الناتج: إدخال <span class="en">1 2 3 -1</span> يعطي <span class="en">The sum of the numbers is 6</span>.</p>
+<h3>مثال: Spending Spree</h3>
+<ul>
+<li>لديك 100$ للإنفاق في متجر، بحد أقصى 3 أشياء. الحاسوب يتتبع الإنفاق وعدد الأشياء، وعند اختيار شيء يخبرك هل تقدر على شرائه. العميل يريد برنامجاً قابلاً للتكيف: تغيير المبلغ والحد الأقصى لعدد الأشياء.</li>
+<li><b>Listing 4.7 (SpendingSpree):</b> الثوابت <span class="en">SPENDING_MONEY = 100</span> و <span class="en">MAX_ITEMS = 3</span>. المتغيرات: <span class="en">boolean haveMoney = true</span>، <span class="en">leftToSpend = SPENDING_MONEY</span>، <span class="en">totalSpent = 0</span>، <span class="en">itemNumber = 1</span>.</li>
+</ul>
+<pre>while (haveMoney &amp;&amp; (itemNumber &lt;= MAX_ITEMS))
+{
+    System.out.println("You may buy up to " +
+                       (MAX_ITEMS - itemNumber + 1) + " items");
+    System.out.println("costing no more than $" + leftToSpend + ".");
+    System.out.print("Enter cost of item #" + itemNumber + ": $");
+    int itemCost = keyboard.nextInt();
+
+    if (itemCost &lt;= leftToSpend)
+    {
+        System.out.println("You may buy this item. ");
+        totalSpent = totalSpent + itemCost;
+        System.out.println("You spent $" + totalSpent + " so far.");
+        leftToSpend = SPENDING_MONEY - totalSpent;
+        if (leftToSpend &gt; 0)
+            itemNumber++;
+        else
+        {
+            System.out.println("You are out of money.");
+            haveMoney = false;
+        }
+    }
+    else
+        System.out.println("You cannot buy that item.");
+}
+System.out.println("You spent $" + totalSpent + ", and are done shopping.");</pre>
+<p>ناتج تجربة: شراء الأول بـ 80 (spent 80 so far)، ثم الثاني بـ 20 (spent 100 so far) فيطبع <span class="en">You are out of money.</span> ثم <span class="en">You spent $100, and are done shopping.</span></p>
+<h3>جملة break <span class="en">(break in Loops)</span></h3>
+<ul>
+<li>تنهي الـ loop <b>فوراً</b>. وتنهي فقط <b>أعمق loop أو switch</b> يحتويها.</li>
+<li>تجعل الـ loops أصعب فهماً؛ استخدمها <b>باعتدال (إن لزم)</b>.</li>
+<li><b>Listing 4.8:</b> عند <span class="en">leftToSpend</span> غير الموجب يطبع <span class="en">You are out of money.</span> ثم <span class="en">break;</span> فينتقل التنفيذ لما بعد الـ loop (جملة println الأخيرة):</li>
+</ul>
+<pre>while (itemNumber &lt;= MAX_ITEMS)
+{
+    . . .
+    if (itemCost &lt;= leftToSpend)
+    {
+        . . .
+        if (leftToSpend &gt; 0)
+            itemNumber++;
+        else
+        {
+            System.out.println("You are out of money.");
+            break;
+        }
+    }
+    else
+        . . .
+}
+System.out.println( . . . );</pre>
+<h3>جملة continue</h3>
+<ul>
+<li>تنهي التكرار الحالي وتبدأ التالي. الكتاب <b>يوصي بتجنبها</b> لأنها تُدخل تعقيدات غير ضرورية.</li>
+</ul>
+<h3>تتبع المتغيرات <span class="en">(Tracing Variables)</span></h3>
+<ul>
+<li>هو مراقبة تغير المتغيرات أثناء تشغيل البرنامج: أدخل جمل إخراج مؤقتة تطبع قيم المتغيرات المهمة، أو تعلّم استخدام أداة debugging في نظامك.</li>
+</ul>
+<h3>فحوص assert <span class="en">(Assertion Checks)</span></h3>
+<ul>
+<li>الـ <b>assertion</b> جملة تقول شيئاً عن حالة البرنامج؛ قد تكون true أو false، ويجب أن تكون <b>true</b> عند عدم وجود أخطاء.</li>
+<li>مثال بالتعليقات (يحدد n أصغر قوة للعدد 2 ≥ limit):</li>
+</ul>
+<pre>//n == 1
+while (n &lt; limit)
+{
+    n = 2 * n;
+}
+//n &gt;= limit
+//n is the smallest power of 2 &gt;= limit</pre>
+<ul>
+<li>صيغة الشريحة: <span class="en">Assert Boolean_Expression;</span> والمكافئ باستخدام assert:</li>
+</ul>
+<pre>assert n == 1;
+while (n &lt; limit)
+{
+    n = 2 * n;
+}
+assert n &gt;= limit;
+//n is the smallest power of 2 &gt;= limit.</pre>
+<h3>أخطاء الـ loops <span class="en">(Loop Bugs)</span></h3>
+<ul>
+<li>الأخطاء الشائعة: <b>infinite loops غير مقصودة</b>، <b>off-by-one errors</b>، <b>اختبار تساوي أعداد الفاصلة العائمة</b>، و<b>infinite loops خفية</b>.</li>
+<li>قد ينتهي الـ loop لبعض قيم الإدخال ولا ينتهي لأخرى؛ مثلاً لا تخرج من الدَّين إذا كانت الغرامة الشهرية تتجاوز الدفعة الشهرية.</li>
+</ul>
+<h3>الخلاصة <span class="en">(Summary)</span></h3>
+<ul>
+<li>الـ loop بنية برمجية تكرر فعلاً. لدى Java جمل while وdo-while وfor.</li>
+<li>while وdo-while تكرران ما دام الشرط true. ومنطق for مطابق لـ while.</li>
+<li>تُنهى الـ loops بـ sentinel value أو بقيمة boolean.</li>
+<li>الأخطاء النموذجية: infinite loops أو loops خاطئة بتكرار واحد (off by 1).</li>
+<li>تُتتبَّع المتغيرات بجمل إخراج مؤقتة أو أداة debugging، وتُستخدم جملة assert لفحص الشروط وقت التشغيل.</li>
+</ul>
+</section>
+</div>
+<div class="lec" id="lec-l6" hidden>
+<section id="l6-intro">
+<h2>١. الـ Methods: المفهوم والتعريف</h2>
+<div class="box"><b>المحاور:</b> Methods، Local Variables، Blocks، Method Overloading.</div>
+<h3>فرّق تسد <span class="en">(Divide and Conquer)</span></h3>
+<ul>
+<li>تساعد الـ methods على <b>تجزئة البرنامج (modularize)</b> بفصل مهامه إلى وحدات مستقلة. و<b>main</b> method خاصة: تُستدعى مرة واحدة لبدء تنفيذ البرنامج.</li>
+<li><b>الدوافع (Motivation):</b> (1) تجعل تطوير البرنامج أسهل بتكوينه من قطع صغيرة بسيطة. (2) <b>software reusability</b>: استخدام methods موجودة كلبنات لبرامج جديدة، ولتشجيعها يجب أن تؤدي كل method <b>مهمة واحدة محددة</b> وأن يعبر اسمها عنها. (3) <b>تجنب تكرار الكود</b>.</li>
+</ul>
+<h3>العلاقة الهرمية بين استدعاءات الـ methods</h3>
+<ul>
+<li>تُستدعى الـ method بـ <b>method call</b>، وعند إنهائها مهمتها تُرجع التحكم (وربما نتيجة) إلى <b>caller</b>. التشبيه: المدير (caller) يطلب من العامل (called method) تنفيذ مهمة والإبلاغ بالنتيجة.</li>
+<li>الشكل 5.1: boss يستدعي worker1 وworker2 وworker3، وworker1 يستدعي worker4 وworker5.</li>
+</ul>
+<h3>الـ Methods</h3>
+<ul>
+<li>استخدام method يسمى "invoke" أو "call". نوعان في Java: method <b>ترجع عنصراً واحداً</b>، أو method <b>تنفذ فعلاً آخر</b> وهي <b>void method</b>.</li>
+<li>الـ <b>main</b> هي void method، يستدعيها <b>النظام</b> لا برنامج التطبيق.</li>
+</ul>
+<h3>جزءا تعريف الـ method</h3>
+<pre>public static void displayMessage()    // Header
+{                                      // Body
+    System.out.println("Hello");
+}</pre>
+<div class="tw"><table>
+<tr><th>جزء الـ Header</th><th>الوصف</th></tr>
+<tr><td class="l">Method modifiers</td><td><b>public</b>: متاحة للكود خارج الـ class. <b>static</b>: تنتمي للـ class لا لكائن محدد.</td></tr>
+<tr><td class="l">Return type</td><td><b>void</b> أو نوع البيانات في value-returning method.</td></tr>
+<tr><td class="l">Method name</td><td>اسم يصف ما تفعله الـ method.</td></tr>
+<tr><td class="l">Parentheses</td><td>فارغة أو قائمة تعريفات متغيرات إن كانت الـ method تستقبل arguments.</td></tr>
+</table></div>
+</section>
+
+<section id="l6-call">
+<h2>٢. استدعاء الـ Methods و static و Math</h2>
+<ul>
+<li>الـ method تُنفَّذ عند استدعائها. الـ main تُستدعى تلقائياً عند بدء البرنامج، أما غيرها فبجمل استدعاء: <code class="en">displayMessage();</code></li>
+<li>الـ method modifiers ونوع الإرجاع void <b>لا تُكتب</b> في جملة الاستدعاء؛ تُكتب فقط في الـ header.</li>
+<li>استدعاء method ترجع كمية: تُستخدم <b>أينما تُستخدم قيمة</b>. استدعاء void method: اكتب الاستدعاء متبوعاً بفاصلة منقوطة، فتنفذ الجملة الفعل المعرَّف.</li>
+</ul>
+<h3>Static Methods و Class Math</h3>
+<ul>
+<li>الـ method التي تنطبق على الـ class ككل تسمى <b>static method</b> أو <b>class method</b>، ولا تحتاج استدعاء على كائن محدد. شائع أن تحتوي classes على static methods لمهام عامة.</li>
+<li>تُستدعى باسم الـ class ثم نقطة ثم اسم الـ method: <code class="en">ClassName.methodName(arguments)</code></li>
+<li>الـ class <b>Math</b> يوفر methods لحسابات رياضية شائعة:</li>
+</ul>
+<pre>Math.sqrt(900.0)
+System.out.println(Math.sqrt(900.0));
+System.out.println(Math.sqrt(c + d * f));   // c = 13.0, d = 3.0, f = 4.0</pre>
+<ul>
+<li>الـ arguments قد تكون ثوابت أو متغيرات أو تعبيرات.</li>
+</ul>
+<h3>لماذا main معرَّفة static؟</h3>
+<ul>
+<li>عند تشغيل JVM بالأمر java تحاول استدعاء main للـ class المحدد. تعريفها static يسمح للـ JVM باستدعائها <b>دون إنشاء كائن</b> من الـ class.</li>
+<li>الصيغة: <code class="en">java ClassName argument1 argument2 …</code>. الـ JVM تحمّل الـ class المحدد وتستخدم اسمه لاستدعاء main. و<b>ClassName</b> هو <b>command-line argument</b> للـ JVM يخبرها أي class تنفذ.</li>
+</ul>
+<h3>تعريف methods ترجع قيمة: MaximumFinder <span class="en">(Fig. 5.3)</span></h3>
+<pre>double result = maximum(number1, number2, number3);
+System.out.println("Maximum is: " + result);
+
+// returns the maximum of its three double parameters
+public static double maximum(double x, double y, double z)
+{
+    double maximumValue = x; // assume x is the largest to start
+    // determine whether y is greater than maximumValue
+    if (y &gt; maximumValue)
+        maximumValue = y;
+    // determine whether z is greater than maximumValue
+    if (z &gt; maximumValue)
+        maximumValue = z;
+    return maximumValue;
+}</pre>
+<p>في main يقرأ المستخدم ثلاث قيم double بـ Scanner. نواتج: <span class="en">9.35 2.74 5.1</span> → Maximum is: 9.35 | <span class="en">5.8 12.45 8.32</span> → 12.45 | <span class="en">6.46 4.12 10.54</span> → 10.54</p>
+<h3>تعريف void Methods</h3>
+<pre>public void writeOutput()
+{
+    System.out.println("Name: " + name);
+    System.out.println("Breed: " + breed);
+    System.out.println("Age in calendar years: " + age);
+    System.out.println("Age in human years: " + getAgeInHumanYears());
+    System.out.println();
+}</pre>
+<ul>
+<li>تعريفات الـ method تظهر <b>داخل تعريف الـ class</b>، وتُستخدم فقط مع كائنات ذلك الـ class. أغلبها <b>public</b>. لا ترجع قيمة (void). الـ heading يتضمن parameters، والـ body بين <span class="en">{ }</span>. فكّر في الـ method كفعل يُنفَّذ.</li>
+</ul>
+<h3>Methods ترجع قيمة</h3>
+<ul>
+<li>الـ heading يعلن <b>نوع القيمة المُرجَعة</b>، وآخر جملة تُنفَّذ هي <b>return</b>:</li>
+</ul>
+<pre>public int getAgeInHumanYears()
+{
+    int humanAge = 0;
+    if (age &lt;= 2)
+    {
+        humanAge = age * 11;
+    }
+    else
+    {
+        humanAge = 22 + ((age-2) * 5);
+    }
+    return humanAge;
+}</pre>
+</section>
+
+<section id="l6-scope">
+<h2>٣. Local Variables و Blocks والتوثيق</h2>
+<h3>المتغيرات المحلية <span class="en">(Local Variables)</span></h3>
+<ul>
+<li>المتغيرات المعرَّفة داخل method تسمى <b>local variables</b>: لا تُستخدم إلا داخل الـ method، وكل المتغيرات المعرَّفة في main محلية لـ main.</li>
+<li>متغيران محليان بنفس الاسم في methods مختلفة هما <b>متغيران مختلفان</b>.</li>
+</ul>
+<h3>الـ Blocks</h3>
+<ul>
+<li>الجملة المركبة تُحاط بـ <span class="en">{ }</span>. عند تعريف متغير داخلها تسمى <b>block</b>، و<b>scope</b> المتغير من تعريفه حتى نهاية الـ block.</li>
+<li>المتغير المعرَّف <b>خارج</b> الـ block يمكن استخدامه خارجه وداخله.</li>
+</ul>
+<h3>تعليقات Pre/Postcondition</h3>
+<ul>
+<li><b>Precondition:</b> الشروط التي يجب أن تتحقق <b>قبل</b> استدعاء الـ method. <b>Postcondition:</b> ما سيكون صحيحاً <b>بعد</b> تنفيذها.</li>
+</ul>
+<pre>/**
+ Precondition: The instance variables of the calling
+ object have values.
+ Postcondition: The data stored in (the instance variables
+ of) the receiving object have been written to the screen.
+*/
+public void writeOutput()
+
+/**
+ Precondition: years is a nonnegative number.
+ Postcondition: Returns the projected population of the
+ receiving object after the specified number of years.
+*/
+public int predictPopulation(int years)</pre>
+<h3>المعدّلان public و private</h3>
+<ul>
+<li>النوع المعرَّف <b>public</b>: أي class آخر يصل إليه مباشرة بالاسم. الـ classes تُعرَّف عادة public، أما <b>instance variables</b> فعادة ليست public بل <b>private</b>.</li>
+</ul>
+<h3>Methods تستدعي Methods</h3>
+<ul>
+<li>جسم الـ method قد يستدعي أي method أخرى. إن كانت المستدعاة في <b>نفس الـ class</b> فلا حاجة لبادئة الكائن المستقبِل.</li>
+<li><b>Listing 5.15 (Oracle):</b> chat تستدعي answer، وanswer تستدعي seekAdvice وupdate:</li>
+</ul>
+<pre>public class Oracle
+{
+    private String oldAnswer = "The answer is in your heart.";
+    private String newAnswer;
+    private String question;
+    public void chat()
+    {
+        System.out.print("I am the oracle. ");
+        System.out.println("I will answer any one-line question.");
+        Scanner keyboard = new Scanner(System.in);
+        String response;
+        do
+        {
+            answer();
+            System.out.println("Do you wish to ask " + "another question?");
+            response = keyboard.next();
+        } while (response.equalsIgnoreCase("yes"));
+        System.out.println("The oracle will now rest.");
+    }
+    private void answer()
+    {
+        System.out.println("What is your question?");
+        Scanner keyboard = new Scanner(System.in);
+        question = keyboard.nextLine();
+        seekAdvice();
+        System.out.println("You asked the question:");
+        System.out.println("  " + question);
+        System.out.println("Now, here is my answer:");
+        System.out.println("  " + oldAnswer);
+        update();
+    }
+    private void seekAdvice()
+    {
+        System.out.println("Hmm, I need some help on that.");
+        System.out.println("Please give me one line of advice.");
+        Scanner keyboard = new Scanner(System.in);
+        newAnswer = keyboard.nextLine();
+        System.out.println("Thank you. That helped a lot.");
+    }
+    private void update()
+    {
+        oldAnswer = newAnswer;
+    }
+}</pre>
+<p>ناتج تجربة: السؤال <span class="en">What time is it?</span> ينتج نصيحة <span class="en">Seek and ye shall find the answer.</span> والجواب الأول <span class="en">The answer is in your heart.</span> ثم yes، والسؤال <span class="en">What is the meaning of life?</span> بنصيحة <span class="en">Ask the car guys.</span> فيجيب بالنصيحة السابقة <span class="en">Seek and ye shall find the answer.</span> ثم no فيطبع <span class="en">The oracle will now rest.</span></p>
+<h3>Methods بوليانية القيمة <span class="en">(Boolean-Valued)</span></h3>
+<ul>
+<li>الـ method قد ترجع قيمة boolean؛ استخدم قيمة boolean في جملة return (من Listing 5.19):</li>
+</ul>
+<pre>/**
+ Precondition: This object and the argument otherSpecies
+ both have values for their population.
+ Returns true if the population of this object is greater
+ than the population of otherSpecies; otherwise, returns false.
+*/
+public boolean isPopulationLargerThan(Species otherSpecies)
+{
+    return population &gt; otherSpecies.population;
+}</pre>
+</section>
+
+<section id="l6-over">
+<h2>٤. Method Overloading و javadoc</h2>
+<ul>
+<li>يمكن تعريف methods بنفس الاسم في نفس الـ class بشرط اختلاف <b>مجموعة الـ parameters</b> (حسب <b>العدد والأنواع والترتيب</b>): هذا <b>method overloading</b>.</li>
+<li>يُستخدم عادة لإنشاء عدة methods بنفس الاسم تؤدي مهاماً متشابهة لكن على <b>أنواع أو أعداد مختلفة من الـ arguments</b>.</li>
+<li>يميّز المترجم الـ overloaded methods بـ <b>signature</b>: الاسم + عدد وأنواع وترتيب الـ parameters، <b>لكن ليس نوع الإرجاع</b>.</li>
+<li><b>MethodOverload (Fig. 5.10):</b> نسختان من square: واحدة لـ int (ترجع int) وواحدة لـ double (ترجع double).</li>
+</ul>
+<pre>System.out.printf("Square of integer 7 is %d%n", square(7));
+System.out.printf("Square of double 7.5 is %f%n", square(7.5));
+
+public static int square(int intValue)
+{
+    System.out.printf("%nCalled square with int argument: %d%n", intValue);
+    return intValue * intValue;
+}
+public static double square(double doubleValue)
+{
+    System.out.printf("%nCalled square with double argument: %f%n", doubleValue);
+    return doubleValue * doubleValue;
+}</pre>
+<p>الناتج: <span class="en">Called square with int argument: 7</span> ثم <span class="en">Square of integer 7 is 49</span>، ثم <span class="en">Called square with double argument: 7.500000</span> ثم <span class="en">Square of double 7.5 is 56.250000</span></p>
+<h3>التوثيق التلقائي <span class="en">(javadoc)</span></h3>
+<ul>
+<li>يولّد توثيقاً لواجهة الـ class. التعليقات في الكود يجب أن تُحاط بـ <span class="en">/** */</span>.</li>
+<li>الأداة javadoc تضمّن هذه التعليقات و<b>headings الـ public methods</b>. ناتجها بصيغة <b>HTML</b>.</li>
+</ul>
+</section>
+</div>
+<div class="lec" id="lec-l7" hidden>
+<section id="l7-basics">
+<h2>١. أساسيات الـ Arrays</h2>
+<div class="box"><b>الأهداف:</b> طبيعة الـ array وغايتها، استخدام arrays في برامج Java، methods بـ array parameter، methods ترجع array، array كـ instance variable، استخدام array غير ممتلئة كلياً. <b>المحاور:</b> Creating and Accessing Arrays، Array Details، length، More About Array Indices، Analyzing Arrays.</div>
+<ul>
+<li>الـ array نوع خاص من الكائنات؛ فكّر فيها كمجموعة متغيرات <b>من نفس النوع</b>. إنشاء array بـ 7 متغيرات من نوع double:</li>
+</ul>
+<pre>double[] temperature = new double[7];</pre>
+<ul>
+<li>للوصول لعنصر: اسم الـ array + <b>رقم index</b> بين أقواس (الشريحة تقول braces، وهي هنا الأقواس المربعة <span class="en">[ ]</span>). الـ indices <b>تبدأ من الصفر</b>.</li>
+<li>الشكل 7.1: القيم 32، 30، 25.7، 26، 34، 31.5، 29 في الـ indices من 0 إلى 6، و<code class="en">temperature[5]</code> هو 31.5.</li>
+</ul>
+<h3>Listing 7.1 (ArrayOfTemperatures)</h3>
+<ul>
+<li>يقرأ 7 درجات حرارة ويبين أيها فوق المتوسط وأيها تحته.</li>
+</ul>
+<pre>double[] temperature = new double[7];
+// Read temperatures and compute their average:
+Scanner keyboard = new Scanner(System.in);
+System.out.println("Enter 7 temperatures:");
+double sum = 0;
+for (int index = 0; index &lt; 7; index++)
+{
+    temperature[index] = keyboard.nextDouble();
+    sum = sum + temperature[index];
+}
+double average = sum / 7;
+System.out.println("The average temperature is " + average);
+// Display each temperature and its relation to the average:
+System.out.println("The temperatures are");
+for (int index = 0; index &lt; 7; index++)
+{
+    if (temperature[index] &lt; average)
+        System.out.println(temperature[index] + " below average");
+    else if (temperature[index] &gt; average)
+        System.out.println(temperature[index] + " above average");
+    else //temperature[index] == average
+        System.out.println(temperature[index] + " the average");
+}
+System.out.println("Have a nice week.");</pre>
+<p>ناتج تجربة: 32، 30، 25.7، 26، 34، 31.5، 29 فالمتوسط <span class="en">29.7428</span>: 32.0 above، 30.0 above، 25.7 below، 26.0 below، 34.0 above، 31.5 above، 29.0 below ثم <span class="en">Have a nice week.</span></p>
+<h3>تفاصيل الـ Array <span class="en">(Array Details)</span></h3>
+<pre>Base_Type[] Array_Name = new Base_Type[Length];</pre>
+<ul>
+<li>عدد عناصر الـ array هو <b>length</b>، ونوع العناصر هو <b>base type</b>.</li>
+<li>الأقواس المربعة تُستخدم: (1) مع نوع البيانات عند التعريف <code class="en">int [ ] pressure;</code> (2) لتضمين تعبير صحيح يحدد الطول <code class="en">pressure = new int [100];</code> (3) لتسمية قيمة مفهرسة <code class="en">pressure[3] = keyboard.nextInt();</code></li>
+<li>الشكل 7.2 (مصطلحات) في <code class="en">temperature[n + 2] = 32;</code>: <b>temperature</b> = array name، و<b>n + 2</b> = index (subscript)، و<b>temperature[n + 2]</b> = indexed variable (array element / subscripted variable)، و<b>32</b> = value of the indexed variable (element of the array).</li>
+</ul>
+<h3>المتغير length</h3>
+<ul>
+<li>الـ array ككائن لها <b>instance variable عام واحد فقط: length</b>، يحوي عدد العناصر، وهو <b>final</b> لا تتغير قيمته.</li>
+<li><b>Listing 7.2 (ArrayOfTemperatures2):</b> نسخة معدلة تسأل <span class="en">How many temperatures do you have?</span> وتنشئ <code class="en">double[] temperature = new double[size];</code> وتستخدم <code class="en">temperature.length</code> في الـ loops وفي حساب المتوسط <code class="en">sum / temperature.length</code>.</li>
+</ul>
+<pre>int size = keyboard.nextInt( );
+double[] temperature = new double[size];
+System.out.println("Enter " + temperature.length + " temperatures:");
+double sum = 0;
+for (int index = 0; index &lt; temperature.length; index++)
+{
+    temperature[index] = keyboard.nextDouble();
+    sum = sum + temperature[index];
+}
+double average = sum / temperature.length;</pre>
+<p>ناتج تجربة: 3 قيم 32 و 26.5 و 27 فالمتوسط <span class="en">28.5</span> (32.0 above، 26.5 below، 27.0 below).</p>
+<h3>المزيد عن الـ Indices</h3>
+<ul>
+<li>أول عنصر index = 0، وآخر index صالح هو <code class="en">arrayName.length - 1</code>. يجب أن تكون الـ indices ضمن الحدود؛ الوصول خارجها يسبب <b>run time error</b>.</li>
+<li>مقبول "إهدار" العنصر 0 (أسهل إدارة وفهماً)، لكن تعوّد استخدام index 0.</li>
+</ul>
+<h3>تهيئة الـ Arrays</h3>
+<pre>double[] reading = {3.3, 15.8, 9.7};   // at declaration time
+
+int[] count = new int[100];            // normal assignments, in a loop
+for (int i = 0; i &lt; 100; i++)
+    count[i] = 0;</pre>
+<ul>
+<li>يمكن أيضاً بجمل إسناد عادية: واحداً واحداً، أو في loop.</li>
+</ul>
+</section>
+
+<section id="l7-methods">
+<h2>٢. Arrays في Classes و Methods</h2>
+<div class="box"><b>المحاور:</b> Indexed Variables كـ Arguments، Entire Arrays كـ Arguments، Arguments للـ main، Array Assignment and Equality، Methods ترجع Arrays.</div>
+<h3>Indexed Variables كـ method arguments</h3>
+<ul>
+<li>الـ indexed variable مثل <code class="en">a[i]</code> يُستخدم <b>أينما يُستخدم متغير من نوع الـ base type</b>.</li>
+<li><b>Listing 7.5 (ArgumentDemo):</b> يقرأ firstScore ويملأ <code class="en">nextScore[i] = firstScore + 5 * i</code> ويمرر <code class="en">nextScore[i]</code> لـ getAverage:</li>
+</ul>
+<pre>for (int i = 0; i &lt; nextScore.length; i++)
+{
+    double possibleAverage = getAverage(firstScore, nextScore[i]);
+    System.out.println("If your score on exam 2 is " + nextScore[i]);
+    System.out.println("your average will be " + possibleAverage);
+}
+public static double getAverage(int n1, int n2)
+{
+    return (n1 + n2) / 2.0;
+}</pre>
+<p>ناتج تجربة: إدخال 80 يعطي: score 80 → average 80.0، و85 → 82.5، و90 → 85.0.</p>
+<h3>Arrays كاملة كـ arguments</h3>
+<pre>public static void incrementArrayBy2(double[] anArray)
+{
+    for (int i = 0; i &lt; anArray.length; i++)
+        anArray[i] = anArray[i] + 2;
+}</pre>
+<ul>
+<li>تعريف الـ array parameter يشبه تعريف الـ array. الـ parameter في heading الـ method <b>لا يحدد الطول</b>: تُمرَّر array <b>بأي طول</b>، ويمكن <b>تغيير عناصرها داخل الـ method</b>.</li>
+<li>عند تمرير الـ array كاملة <b>لا تستخدم الأقواس المربعة</b> في الـ actual parameter.</li>
+</ul>
+<h3>Arguments للـ main</h3>
+<ul>
+<li>الـ heading: <code class="en">public static void main (String[] args)</code> يعلن array formal parameter اسمه <b>args</b> وbase type له <b>String</b>؛ فيمكن تمرير عدة strings لتشغيل البرنامج واستخدامها.</li>
+</ul>
+<h3>إسناد الـ Arrays والمساواة</h3>
+<ul>
+<li>الـ arrays <b>كائنات</b>، فعاملا الإسناد والمساواة يتصرفان كما في الفصل السابق: متغير الـ array يحوي <b>عنوان الكائن في الذاكرة</b>. عامل الإسناد <b>=</b> <b>ينسخ هذا العنوان</b>، وعامل <b>==</b> يختبر هل الـ arrays <b>مخزنة في نفس الموضع</b> من الذاكرة. تذكر أن أنواع الـ array <b>reference types</b>.</li>
+<li><b>Listing 7.6 (TestEquals):</b> مصفوفتان a وb من 3 عناصر تُملأ كلتاهما بـ <code class="en">array[i] = i</code> (setArray):</li>
+</ul>
+<pre>int[] a = new int[3];
+int[] b = new int[3];
+setArray(a);
+setArray(b);
+if (b == a)
+    System.out.println("Equal by ==.");
+else
+    System.out.println("Not equal by ==.");
+if (equals(b, a))
+    System.out.println("Equal by the equals method.");
+else
+    System.out.println("Not equal by the equals method.");
+
+public static boolean equals(int[] a, int[] b)
+{
+    boolean elementsMatch = true; //tentatively
+    if (a.length != b.length)
+        elementsMatch = false;
+    else {
+        int i = 0;
+        while (elementsMatch &amp;&amp; (i &lt; a.length))
+        {
+            if (a[i] != b[i])
+                elementsMatch = false;
+            i++;
+        }
+    }
+    return elementsMatch;
+}
+public static void setArray(int[] array)
+{
+    for (int i = 0; i &lt; array.length; i++)
+        array[i] = i;
+}</pre>
+<p>الناتج: <span class="en">Not equal by ==.</span> ثم <span class="en">Equal by the equals method.</span> (الـ equals هنا method عرّفها البرنامج، تستقبل array parameters وتفحص الطول وكل زوج عناصر.)</p>
+<h3>انتبه: لا تتجاوز حدود الـ Array <span class="en">(Gotcha)</span></h3>
+<ul>
+<li>الكود التالي <b>يفشل</b> إن أدخل المستخدم رقماً مثل 4؛ استخدم <b>input validation</b>:</li>
+</ul>
+<pre>Scanner kbd = new Scanner(System.in);
+int[] count = {0,0,0,0};
+
+System.out.println("Enter ten numbers between 0 and 3.");
+for (int i = 0; i &lt; 10; i++)
+{
+    int num = kbd.nextInt();
+    count[num]++;
+}
+for (int i = 0; i &lt; count.length; i++)
+    System.out.println("You entered " + count[i] + " " + i + "'s");</pre>
+<h3>Methods ترجع Arrays</h3>
+<ul>
+<li>الـ method في Java قد ترجع array. نوع الإرجاع يُعرَّف كـ array، ولإرجاع القيمة: عرّف <b>local array</b> واستخدم معرّفها في جملة return.</li>
+<li><b>Listing 7.7 (ReturnArrayDemo):</b></li>
+</ul>
+<pre>double[] averageScore = getArrayOfAverages(firstScore, nextScore);
+
+public static double[] getArrayOfAverages(int firstScore, int[] nextScore)
+{
+    double[] temp = new double[nextScore.length];
+    for (int i = 0; i &lt; temp.length; i++)
+        temp[i] = getAverage(firstScore, nextScore[i]);
+    return temp;
+}
+public static double getAverage(int n1, int n2)
+{
+    return (n1 + n2) / 2.0;
+}</pre>
+<p>الناتج مثل Listing 7.5.</p>
+<h3>الـ Arrays الممتلئة جزئياً <span class="en">(Partially Filled Arrays)</span></h3>
+<ul>
+<li>حجم الـ array يُحدد عند التعريف، وقد لا تستلم كل عناصرها قيماً؛ هذه <b>partially filled array</b>، و<b>على المبرمج تتبع مقدار المستخدم منها</b>.</li>
+<li>الشكل 7.4: الـ array <b>entry</b> (سعة قصوى 5، في class اسمه OneWayNoRepeatsList) تحوي "Buy milk."، "Call home."، "Go to beach." في entry[0..2]، وentry[3] وentry[4] غير مستخدمين. <code class="en">entry.length</code> قيمتها 5 و<code class="en">countOfEntries</code> قيمتها 3، والعنصر الأخير المستخدم عند index <code class="en">countOfEntries - 1</code>.</li>
+</ul>
+</section>
+
+<section id="l7-multi">
+<h2>٣. Arrays متعددة الأبعاد <span class="en">(Multidimensional)</span></h2>
+<div class="box"><b>المحاور:</b> Multidimensional-Array Basics، Parameters and Returned Values، تمثيل Java للـ arrays المتعددة الأبعاد، Ragged Arrays، مثال Employee Time Records.</div>
+<h3>الأساسيات</h3>
+<ul>
+<li>الشكل 7.6: جدول أرصدة حساب توفير بمعدلات فائدة 5.00% إلى 7.50% (6 أعمدة) لمدة 10 سنوات (10 صفوف)، يبدأ بـ 1050$ للسنة 1 عند 5.00% وينتهي بـ 2061$ للسنة 10 عند 7.50%.</li>
+<li>الشكل 7.7: الصف والعمود يُحددان بـ indices تبدأ من 0؛ <code class="en">table[3][2]</code> قيمتها <b>1262</b> (row index 3 وcolumn index 2).</li>
+<li>يمكن الوصول لعناصر الجدول بـ <b>nested for loop</b>:</li>
+</ul>
+<pre>for (int row = 0; row &lt; 10; row++)
+    for (int column = 0; column &lt; 6; column++)
+        table[row][column] =
+            balance(1000.00, row + 1, (5 + 0.5 * column));</pre>
+<ul>
+<li><b>Listing 7.12 (InterestTable):</b></li>
+</ul>
+<pre>int[][] table = new int[10][6];
+for (int row = 0; row &lt; 10; row++)
+    for (int column = 0; column &lt; 6; column++)
+        table[row][column] =
+            getBalance(1000.00, row + 1, (5 + 0.5 * column));
+
+System.out.println("Balances for Various Interest Rates " +
+                   "Compounded Annually");
+System.out.println("(Rounded to Whole Dollar Amounts)");
+System.out.println();
+System.out.println("Years 5.00% 5.50% 6.00% 6.50% " + "7.00% 7.50%");
+for (int row = 0; row &lt; 10; row++)
+{
+    System.out.print((row + 1) + " ");
+    for (int column = 0; column &lt; 6; column++)
+        System.out.print("$" + table[row][column] + " ");
+    System.out.println();
+}
+/**
+ Returns the balance in an account after a given number of years
+ and interest rate with an initial balance of startBalance.
+ Interest is compounded annually. The balance is rounded
+ to a whole number.
+*/
+public static int getBalance(double startBalance, int years, double rate)
+{
+    double runningBalance = startBalance;
+    for (int count = 1; count &lt;= years; count++)
+        runningBalance = runningBalance * (1 + rate / 100);
+    return (int)(Math.round(runningBalance));
+}</pre>
+<p>الناتج هو جدول الشكل 7.6 (الأعمدة Years ثم 5.00% 5.50% 6.00% 6.50% 7.00% 7.50% والصفوف من 1 إلى 10).</p>
+<h3>Parameters وقيم مرجعة متعددة الأبعاد</h3>
+<ul>
+<li>يمكن للـ methods أن تملك parameters من arrays متعددة الأبعاد، وأن ترجع arrays متعددة الأبعاد.</li>
+<li><b>Listing 7.13 (InterestTable2):</b> الثوابت <code class="en">ROWS = 10</code> و<code class="en">COLUMNS = 6</code>:</li>
+</ul>
+<pre>public static final int ROWS = 10;
+public static final int COLUMNS = 6;
+int[][] table = new int[ROWS][COLUMNS];
+...
+showTable(table);
+
+/**
+ Precondition: The array anArray has ROWS rows and COLUMNS columns.
+ Postcondition: The array contents are displayed with dollar signs.
+*/
+public static void showTable(int[][] anArray)
+{
+    for (int row = 0; row &lt; ROWS; row++)
+    {
+        System.out.print((row + 1) + " ");
+        for (int column = 0; column &lt; COLUMNS; column++)
+            System.out.print("$" + anArray[row][column] + " ");
+        System.out.println();
+    }
+}</pre>
+<p>(الشريحة تذكر أن تعريفاً أفضل لـ showTable ممكن؛ والناتج مثل Listing 7.12، وبقية getBalance مثل Listing 7.12.)</p>
+<h3>تمثيل Java للـ arrays متعددة الأبعاد</h3>
+<ul>
+<li>تُمثَّل كعدة arrays أحادية البعد. مثلاً <code class="en">int [][] table = new int [10][6];</code> هي في الحقيقة array أحادية البعد من النوع <b>int[]</b>، أي <b>array of arrays</b>. هذا مهم عند المرور على array متعددة الأبعاد بالتسلسل.</li>
+</ul>
+<h3>Ragged Arrays</h3>
+<ul>
+<li>ليس ضرورياً أن تتساوى أطوال كل الصفوف:</li>
+</ul>
+<pre>int[][] b;
+b = new int[3][];
+b[0] = new int[5]; //First row,  5 elements
+b[1] = new int[7]; //Second row, 7 elements
+b[2] = new int[4]; //Third row,  4 elements</pre>
+<h3>مثال: Employee Time Records (TimeBook)</h3>
+<ul>
+<li>array ثنائية الأبعاد تخزن <b>ساعات العمل لكل موظف ولكل يوم من 5 أيام</b> في الأسبوع، وهي <b>private instance variable</b> في الـ class. (Listing 7.14 class TimeBook؛ كود البرنامج نفسه غير معروض في الشرائح.)</li>
+<li>الناتج: الأعمدة Employee 1 و2 و3 وTotals لكل يوم: Monday 8 0 9 = 17، Tuesday 8 0 9 = 17، Wednesday 8 8 8 = 24، Thursday 8 8 4 = 20، Friday 8 8 8 = 24، وصف Total = 40 24 38.</li>
+<li>الشكل 7.8: <code class="en">hours[2][0]</code> قيمتها 8 (الأربعاء، الموظف 1 عمل 8 ساعات). <b>الـ column index 0</b> لرقم الموظف 1، و<b>الـ row index 2</b> لليوم الثالث (الأربعاء). مجموع ساعات الثلاثاء (row 1) لكل الموظفين 17 فـ <code class="en">dayHours[1]</code> = 17، ومجموع الموظف 3 (column 2) هو 38 فـ <code class="en">weekHours[2]</code> = 38.</li>
+</ul>
+</section>
+</div>
+<div class="lec" id="lec-l8" hidden>
+<section id="l8-process">
+<h2>١. منهج حل المشكلات المنظم <span class="en">(Problem Solving Systematic Approach)</span></h2>
+<ul>
+<li><b class="en">Form hypothesis</b> = فهم المشكلة <span class="en">(Understand the problem)</span>.</li>
+<li><b class="en">Plan experiment</b> = وضع خطة <span class="en">(Devise a plan)</span>.</li>
+<li><b class="en">Execute experiment</b> = تنفيذ الخطة <span class="en">(Execute the plan)</span>.</li>
+<li><b class="en">Evaluate results</b> = المراجعة والتوسيع <span class="en">(Review and extend)</span>.</li>
+</ul>
+<div class="key"><b>تنبيهان مهمان:</b><ol><li>لا تنزعج من الحجم والتعقيد الظاهر للمشكلة <span class="en">(Don't be put off by perceived size and complexity)</span>.</li><li>قاوم الرغبة في القفز مباشرة إلى كتابة الحل <span class="en">(Resist the urge to jump straight into writing a solution)</span>.</li></ol></div>
+</section>
+<section id="l8-define">
+<h2>٢. تعريف المشكلات <span class="en">(Defining Problems)</span></h2>
+<ul>
+<li>إذا أعطاك شخص آخر المشكلة، حاول <b>إعادة صياغتها بكلماتك أنت</b>.</li>
+<li>حاول <b>تمثيل المشكلة بالصور والمخططات</b>.</li>
+<li>في البداية ستكون هناك أمور معلومة وأخرى مجهولة. تأكد أن المعلومات المعروفة تكفي لتكوين حل، وإذا لم تكف فاجعل المجهولات <b>صريحة</b> <span class="en">(explicit)</span>.</li>
+</ul>
+<div class="key">الفكرة الأساسية: <b>الهدف <span class="en">(goal)</span> يحدد ما الذي يجب عمله (what) وليس كيف يُعمل (how).</b></div>
+</section>
+<section id="l8-points">
+<h2>٣. الأمور الرئيسية في عملية حل المشكلات</h2>
+<p>قبل كل شيء يجب معرفة ثلاثة أمور عن عملية الحل: <b class="en">Quality</b> و<b class="en">Collaboration</b> و<b class="en">Iteration</b>.</p>
+<div class="key"><b class="en">Heuristic</b>: استراتيجية محددة في حل المشكلات تعطي عادة إجابة <b>جيدة بما يكفي</b> <span class="en">(good enough)</span> وليس بالضرورة إجابة <b>مثلى</b> <span class="en">(optimal)</span>.</div>
+</section>
+<section id="l8-decomp">
+<h2>٤. التجزئة <span class="en">(Decomposition)</span></h2>
+<ul>
+<li>أسلوب يسعى إلى تقسيم المشكلة المعقدة إلى أجزاء أبسط يسهل التعامل معها.</li>
+<li>أهميته في CT تأتي من خبرات علم الحاسب.</li>
+<li>المبرمجون وعلماء الحاسب يتعاملون عادة مع مشكلات كبيرة ومعقدة فيها أجزاء كثيرة مترابطة.</li>
+<li>التجزئة استراتيجية <b class="en">divide-and-conquer</b> (فرّق تسد).</li>
+</ul>
+<div class="key"><b class="en">Recursion</b>: تقنية لتبسيط المشكلة، تعرّف حل المشكلة الكبيرة المعقدة بدلالة مشكلات أصغر وأبسط <b>من نفس شكل المشكلة الأصلية</b>.</div>
+<h3>التجزئة في تصميم الحل <span class="en">(Devising a Solution – Decomposition)</span></h3>
+<ul>
+<li>التجزئة <b>لا تعطي خطة عمل كاملة</b>.</li>
+<li>مثلاً: المشكلة المجزأة بالكامل تُظهر كل المهام الفردية، لكنها لا تُظهر بالضرورة <b>الترتيب</b> الذي تُنفَّذ به.</li>
+<li>لكن العلاقات بين المشكلات الفرعية <span class="en">(sub-problems)</span> ينبغي أن تظهر.</li>
+<li>التجزئة تساعد على التعاون <span class="en">(collaboration)</span>: إذا جُزّئت المشكلة جيداً بحيث يمكن حل المشكلات الفرعية <b>بشكل مستقل</b>.</li>
+</ul>
+</section>
+<section id="l8-tree">
+<h2>٥. الهيكل الشجري <span class="en">(Tree Structure)</span></h2>
+<ul>
+<li>الشجرة <span class="en">(tree)</span> تمثل مجموعة كيانات منظمة في علاقات هرمية.</li>
+<li>كل كيان <b>أب</b> <span class="en">(parent)</span> قد يملك أي عدد من الكيانات <b>الأبناء</b> <span class="en">(child)</span> بما فيه صفر.</li>
+<li>للشجرة <b>جذر</b> <span class="en">(root)</span> واحد فقط، وكل الكيانات التي بلا أبناء تسمى <b>أوراق</b> <span class="en">(leaves)</span>.</li>
+</ul>
+<h3>مثال: Science project task breakdown (Figure 1)</h3>
+<ul>
+<li>الجذر <span class="en">Science project</span> وتحته: <span class="en">1. Background research</span>، <span class="en">2. Experimentation</span>، <span class="en">3. Write dissertation</span>، <span class="en">4. Submit dissertation</span>.</li>
+<li>تحت <span class="en">3. Write dissertation</span>: <span class="en">3.1 Front matter</span>، <span class="en">3.2 Introduction</span>، <span class="en">3.3 Literature review</span>، <span class="en">3.4 Experiment description</span>، <span class="en">3.5 Results</span>، <span class="en">3.6 Conclusions</span>، <span class="en">3.7 References</span>، <span class="en">3.8 Appendices</span>.</li>
+<li>تحت <span class="en">3.1 Front matter</span>: <span class="en">3.1.1 write title page</span>، <span class="en">3.1.2 write copyright section</span>، <span class="en">3.1.3 write abstract</span>، <span class="en">3.1.4 write contents section</span>، <span class="en">3.1.5 write list of figures section</span>.</li>
+</ul>
+</section>
+<section id="l8-devise">
+<h2>٦. استراتيجيات فعالة لتصميم الحل <span class="en">(Effective Strategies)</span></h2>
+<ul><li><span class="en">Think critically</span> (فكّر بشكل نقدي).</li><li><span class="en">Solve a concrete instance</span> (حل حالة ملموسة).</li><li><span class="en">Find a related problem</span> (ابحث عن مشكلة مشابهة).</li><li><span class="en">Work backwards</span> (اعمل بشكل عكسي من النتيجة).</li></ul>
+</section>
+<section id="l8-abs">
+<h2>٧. التجريد <span class="en">(Abstraction)</span></h2>
+<ul>
+<li><b>Decomposition</b> هو تقسيم المشكلة إلى مشكلات فرعية أصغر للتحكم في تعقيدها.</li>
+<li><b>Abstraction</b> نشاط يحدد المعلومات <b>الأكثر صلة</b> اللازمة لحل المشكلة، ويحذف التفاصيل <b>غير الضرورية</b> <span class="en">(extraneous)</span>.</li>
+<li>بعبارة أخرى: إزالة التفاصيل غير الضرورية من المشكلة لنركز على التفاصيل المهمة.</li>
+</ul>
+<h3>التجريد في الحياة الواقعية</h3>
+<ul>
+<li>عند ركوب الدراجة: لا تحتاج معرفة آلية عملها الداخلية، تكفي معرفة أنك تدوس البدال لتعمل.</li>
+<li>عند قيادة السيارة: لا تحتاج معرفة أجزاء المحرك، تكفي معرفة أنك تعطيها وقوداً (gas) وتكبح في الوقت المناسب وتنعطف وهكذا.</li>
+<li>عند لعب لعبة مثل <span class="en">Minecraft</span>: هل تحتاج معرفة الكود المستخدم في صنعها؟ (السؤال في الشريحة، والجواب الضمني: لا).</li>
+</ul>
+<h3>لماذا التجريد؟ <span class="en">(Why abstraction?)</span></h3>
+<ul>
+<li>نريد حل مشكلات العالم الحقيقي بالحاسوب، لكنها مليئة بتفاصيل لا نهاية لها، ولا نستطيع وصف العالم بكامله.</li>
+<li>بدلاً من ذلك ننشئ <b>نماذج</b> <span class="en">(models)</span> للعالم الحقيقي ونفكر في المشكلة عبرها.</li>
+<li>ثم نعلّم الحاسوب كيف يستخدم هذه النماذج.</li>
+<li>التجريد <b>مفتاح</b> بناء نماذج فعالة.</li>
+</ul>
+<h3>مثال: Makkah Transit</h3>
+<p>خريطة النقل في مكة: نركز فقط على تفاصيل النقل <span class="en">(transit)</span>، وتُحذف بقية تفاصيل المدينة.</p>
+<h3>التجريد الطبقي <span class="en">(Layered abstraction)</span></h3>
+<ul>
+<li><b>Figure 4.3 (طبقات التجريد في البريد الإلكتروني):</b> <span class="en">Email application</span> (يجعل محتويات الذاكرة مقروءة للإنسان، ويظهر كتطبيق ويب فيه User name وPassword وزر Sign in)، ثم <span class="en">Computer memory</span> (تخزّن كمعلومات رقمية الإشارات القادمة من الشبكة، وتظهر كأرقام ثنائية)، ثم <span class="en">Network</span> (تظهر كإشارات).</li>
+<li><b>Figure 4.4 (تأجير السيارات):</b> من الأعلى: <span class="en">Inventory</span> ثم <span class="en">Vehicle</span> ثم <span class="en">Car</span> ثم <span class="en">Coupé</span>، وكل طبقة <b>"is a type of…"</b> التي فوقها. أمثلة أخرى: بجانب Vehicle: <span class="en">Spare parts, tools</span>؛ بجانب Car: <span class="en">Van, motorcycle</span>؛ بجانب Coupé: <span class="en">Saloon/sedan, limousine</span>.</li>
+<li><b>Figure 4.5:</b> <span class="en">Vehicle</span> خصائصه: <span class="en">Next service date, Wheel size, Weight, …</span>. و<span class="en">Van</span> خصائصه: <span class="en">Storage capacity, etc.</span>. <b>الـ van له كل خصائص الـ vehicle مضافاً إليها خصائصه الخاصة.</b></li>
+</ul>
+</section>
+<section id="l8-model">
+<h2>٨. النمذجة <span class="en">(Modeling)</span></h2>
+<ul>
+<li>كل النماذج <b>تخفي</b> بعض تفاصيل الواقع الذي تمثله.</li>
+<li>ما يُحكم بأنه غير ذي صلة في سياق النموذج يُترك خارجه (Figure 4.6: النموذج <span class="en">Model</span> "is represented by…" جزءاً من الواقع <span class="en">A part of reality</span>، وهو "hides some details of…" ذلك الجزء).</li>
+<li>الأشياء المتبقية تلعب أحد دورين: <b>entities</b> (المفاهيم الجوهرية للنظام)، أو <b>relationships</b> (علاقة تربط الكيانات في النظام).</li>
+</ul>
+<h3>النماذج الساكنة والديناميكية <span class="en">(Static vs dynamic models)</span></h3>
+<ul>
+<li><b>Static models:</b> تعطي لقطة للنظام، وتصور الكيانات والعلاقات في لحظة زمنية واحدة (مثل خريطة Makkah Transit).</li>
+<li><b>Dynamic models (DM):</b> تراعي أن العالم المنمذج يتغير مع الزمن (تشرح تغيّر الحالة مع مرور الوقت). وتتضمن: <b>states</b> (أوصاف الكيانات في لحظات محددة) و<b>transitions</b> (تغيّر في الحالة).</li>
+<li>وتتضمن عادة بعض أو كل ما يلي: <b>events</b> (أحداث تطلق الانتقالات) و<b>actions</b> (عمليات حسابية تُنفَّذ كجزء من الانتقال).</li>
+</ul>
+<h3>مثال البوابة الدوارة <span class="en">(Turnstile, Figure 4.7)</span></h3>
+<ul>
+<li>عند نقطة البداية (الدائرة السوداء المصمتة) تكون البوابة في حالة <b>Locked</b>.</li>
+<li>إدخال عملة <span class="en">(Insert coin)</span> حدث يطلق انتقال البوابة من Locked إلى unlocked (Open).</li>
+<li>دفع البوابة المفتوحة <span class="en">(Push)</span> حدث آخر يعيدها إلى Locked.</li>
+<li>دفع البوابة المقفلة ليس له أثر (في الرسم Push على Locked يعود لـ Locked)، وكذلك إدخال عملة في البوابة المفتوحة يبقيها Open.</li>
+</ul>
+<h3>نمذجة البيانات <span class="en">(Modeling Data)</span></h3>
+<ul>
+<li>الحلول المحوسبة تعالج البيانات وتخزنها عبر الخوارزميات، لذا يجب نمذجة البيانات وأنواعها والعلاقات بينها.</li>
+<li><b>Figure 4.12 (سجل طالب):</b> الكيان <span class="en">Student</span> مرتبط بـ <span class="en">Name, Address, Phone number, DOB</span>.</li>
+<li><b>Cardinality:</b> خاصية تصف عدد العناصر في شيء ما.</li>
+<li><b>Figure 4.13 (سجل الطالب الموسّع):</b> <span class="en">Forename, Surname, Street, House number, Town, Postcode, DOB</span> كل منها cardinality = 1، و<span class="en">Phone number</span> = 3.</li>
+</ul>
+<h3>تذكّر <span class="en">(Remember)</span></h3>
+<div class="key"><ul>
+<li>التجريد هو اختيار التفاصيل ذات الصلة فقط وكبت الباقي.</li>
+<li>طبقات التجريد <span class="en">(Layers of abstraction)</span> تنظر للمشكلة من وجهات نظر متعددة.</li>
+<li>النمذجة <span class="en">(Modelling)</span> نوع من التجريد، ولها دور مهم في حل المشكلات بتمثيل الأجزاء الأساسية من الحل.</li>
+<li>هذا يساعدك على فهم النظام الذي تبنيه وعلى التنبؤ بسلوكه النهائي.</li>
+<li>للنماذج أشكال عديدة يمكنك اختيار ما شئت منها.</li>
+</ul></div>
+</section>
+</div>
+<div class="lec" id="lec-l9" hidden>
+<section id="l9-bugs">
+<h2>١. الأخطاء <span class="en">(Bugs)</span></h2>
+<ul>
+<li><b>Bug:</b> خلل في الحل قد يسبب سلوكاً خاطئاً <span class="en">(erroneous behaviour)</span>.</li>
+<li>يمكن اكتشاف الأخطاء وإزالتها في أي مرحلة من مراحل التطوير، <b>لكن كلما اكتُشفت وأُصلحت أبكر كان أفضل</b>.</li>
+</ul>
+<h3>أنواع الأخطاء <span class="en">(Types of Bugs)</span></h3>
+<p>أربعة أنواع: <span class="en">Typos</span>، <span class="en">Poor grammar and ambiguities</span>، <span class="en">Inconsistencies</span>، <span class="en">Logical and mathematical errors</span>.</p>
+</section>
+<section id="l9-types">
+<h2>٢. تفصيل أنواع الأخطاء</h2>
+<h3>Typos (الأخطاء الطباعية)</h3>
+<ul><li>أخطاء إملائية <span class="en">(spelling errors)</span>.</li><li>حالة أحرف خاطئة <span class="en">(incorrect capitalisations)</span>.</li><li>كلمات ناقصة <span class="en">(missing words)</span>.</li><li>كلمات خاطئة، مثل <span class="en">'phase'</span> بدل <span class="en">'phrase'</span>.</li><li>قوائم مرقمة بترقيم خاطئ، وهكذا.</li></ul>
+<h3>Poor grammar and ambiguities (ضعف القواعد والغموض)</h3>
+<ul>
+<li>بعض الأخطاء النحوية دقيقة، مثال: <span class="en">"After having a coin inserted, the user will be able to push the turnstile."</span> السؤال: من أو ما الذي يُدخَل فيه العملة بالضبط؟</li>
+<li>الغموض قد يظهر حتى في جمل سليمة نحوياً، مثال: <span class="en">"After the login process fails a number of times in a row, the incident should be reported in an email to the security administrator."</span> النية سليمة، لكن ماذا تعني <span class="en">'a number of times'</span> فعلاً؟</li>
+</ul>
+<h3>Inconsistencies (التناقضات)</h3>
+<ul>
+<li>التناقض يظهر حين تقول أجزاء من الحل، كل على حدة، عبارات لا معنى لها عند جمعها.</li>
+<li>مثال: جزء يقول إنه بعد فشل تسجيل الدخول <b>5 مرات</b> متتالية يُبلَّغ مسؤول الأمن بإيميل. وجزء آخر يقول إنه بعد فشله <b>3 مرات</b> متتالية تُقفل شاشة الدخول تلقائياً وترفض المحاولات.</li>
+<li>النتيجة: المستخدم لا يستطيع أبداً إجراء 5 محاولات.</li>
+</ul>
+<h3>Logical and mathematical errors (الأخطاء المنطقية والرياضية)</h3>
+<ul>
+<li>قد توجد أخطاء في التعبيرات المنطقية. مثال: الخوارزمية المفترض أن تطبع القيمة العظمى لـ x وy:</li>
+</ul>
+<pre>If x &gt; y, then print y
+Otherwise if y &gt; x, then print x</pre>
+<ul><li>فيها خطآن: (1) تطبع القيمة <b>الصغرى</b> بدل العظمى. (2) ماذا يحدث لو كان العددان <b>متساويين</b>؟</li>
+<li>الأخطاء الرياضية قد تأتي من تعبيرات تبدو صحيحة. مثال: حاسوب سيارة يحسب الكفاءة من عداد الرحلة بالصيغة <b class="en">e = k / l</b> حيث e الكفاءة، وk الكيلومترات المقطوعة، وl اللترات المستهلكة.</li>
+<li>تعمل غالباً، إلا أنه عند <b>إعادة ضبط عداد الرحلة</b> تصبح اللترات صفراً، والقسمة على صفر غير صالحة رياضياً. يجب أن يراعي الحل هذه الحالة الخاصة.</li></ul>
+</section>
+<section id="l9-mitigate">
+<h2>٣. تخفيف الأخطاء <span class="en">(Mitigating Errors)</span></h2>
+<p>إجراءات وقائية لمنع الأخطاء من الدخول إلى الحل.</p>
+<h3>كن دفاعياً <span class="en">(Getting defensive)</span></h3>
+<ul>
+<li>طريقة لتقليل آثار الأخطاء: توقّع أين قد تحدث مشكلة ثم ضع "حواجز واقية".</li>
+<li>يسميها علم الحاسب <b class="en">defensive programming</b>: يتحقق الحل من أن شروطاً معينة (<b class="en">preconditions</b>) كما هو متوقع قبل تنفيذ العمل الرئيسي.</li>
+</ul>
+<h3>التفاعل مع المشكلات <span class="en">(Reacting to problems)</span></h3>
+<ul>
+<li>ما يُفعل عند فشل الشرط المسبق يعتمد على السياق، وخصوصاً على عواقب الخطأ.</li>
+<li>إذا كانت الخطورة <b>منخفضة</b>: قد يكفي إجراء بسيط كعرض رسالة.</li>
+<li>إذا كانت <b>عالية</b> وتهدد بضرر حقيقي: يدخل النظام في وضع طوارئ <span class="en">(emergency mode)</span> أو حتى يُغلق <span class="en">(shut down)</span>.</li>
+</ul>
+<div class="box"><b>مثال: آلة بيع المشروبات.</b> العمل الطبيعي: قراءة قيمة النقود المدخلة وتقديم المشروب المختار. ولكن قد يخطئ أمور وتختلف الاستجابات:
+<ul><li>إدخال نقود غير مقروءة أو أجنبية: تتعافى الآلة بإرجاع النقود.</li>
+<li>آلة ذكية تكتشف سقوط كوب على صينية التوزيع: ترفض العمل حتى يُعدَّل وضع الكوب، ثم تعود للعمل الطبيعي.</li>
+<li>تسرّب في إمداد الماء مشكلة خطيرة (خطر وصول الماء للأرض أو كهرباء الآلة): الأفضل غالباً أن تُغلق الآلة.</li></ul></div>
+<h3>فحص مدخلات المستخدم <span class="en">(Checking user input)</span></h3>
+<ul>
+<li>البشر يخطئون طوال الوقت. فكّر في كل الطرق التي قد يكون بها المدخل خاطئاً:</li>
+<li>إذا كان الحل يتوقع رقماً، تحقق أنه رقم فعلاً قبل استخدامه (مثلاً كتابة <span class="en">'9O'</span> بدل <span class="en">'90'</span> خطأ سهل).</li>
+<li>إذا كان يتطلب مدخلاً ضمن <b>نطاق</b> معين، افحصه بعد إدخاله.</li>
+<li><b>الصيغ الخاطئة:</b> أرقام الهواتف وعناوين المواقع (URLs) والإيميلات والتواريخ والأوقات كلها بيانات يجب أن تطابق صيغة محددة.</li>
+</ul>
+</section>
+<section id="l9-test">
+<h2>٤. الاختبار <span class="en">(Testing)</span></h2>
+<ul>
+<li>هدفه استخدام النظام الفعلي الذي أنتجته للتحقق من أنه يعمل كما هو متوقع وتحديد المواضع المحددة التي يفشل فيها.</li>
+<li>لذلك يجب أن ينتظر الاختبار حتى يصل الحل إلى حالة عمل ما: إما يعمل بالكامل فيمكن اختبار النظام كله، أو يعمل جزئياً فيمكن اختبار أجزاء منفردة.</li>
+</ul>
+<h3>مقاربات الاختبار <span class="en">(Testing approaches)</span></h3>
+<ul>
+<li><b>Top-down:</b> تختبر الحل كاملاً للتأكد أنه يعمل. الأفضل في اكتشاف عيوب التصميم <span class="en">(design flaws)</span> والتحقق من تماسك النظام.</li>
+<li><b>Bottom-up:</b> تبدأ باختبار أصغر أجزاء الحل كل على حدة. يتيح التحقق من أن كل جزء يفي بالتزاماته داخل النظام الكلي، ويثبت أن الحل مبني على أسس صلبة.</li>
+</ul>
+</section>
+<section id="l9-debug">
+<h2>٥. تنقيح الأخطاء <span class="en">(Debugging)</span></h2>
+<ul>
+<li>يتيح أن تكون منهجياً في إيجاد الخطأ وإصلاحه.</li>
+<li>هدفك: تفسير الوقائع (أي الخطأ المحدد الذي حدث) وإعادة بناء سلسلة الأحداث التي أدت إليه.</li>
+</ul>
+<h3>تقنيات التنقيح <span class="en">(Debugging techniques)</span></h3>
+<ul><li><span class="en">Divide and conquer</span>.</li><li><span class="en">Change one thing at a time</span> (غيّر شيئاً واحداً في كل مرة).</li><li><span class="en">Logging</span>.</li><li><span class="en">Tracing</span>.</li></ul>
+</section>
+<section id="l9-sum">
+<h2>٦. الخلاصة <span class="en">(Summary)</span></h2>
+<div class="key"><ul>
+<li>الأخطاء <span class="en">(Bugs)</span> هي أخطاء بشرية قد تسبب أعطالاً في الحل. توجد تقنيات كثيرة إما لمنع دخولها إلى الحل أو للتعامل معها بعد دخولها.</li>
+<li>منع الأخطاء يعني جهد تصميم دقيق، وكلما اكتُشفت الأخطاء أبكر كان إصلاحها أرخص.</li>
+<li>البحث عن الأخطاء وإزالتها يتم بالاختبار والتنقيح. الاختبار يتيح البحث عن الأخطاء، وكلا استراتيجيتي top-down وbottom-up طريقتان منهجيتان له. والتنقيح باستخدام السجلات <span class="en">(logs)</span> أو التتبع <span class="en">(tracing)</span> يساعد على تتبع السبب النهائي للأخطاء.</li>
+</ul></div>
+</section>
+</div>
+</main>
+<footer>نهاية الملخص</footer>
+<script>
+(function(){
+var subs={l1:"المحاضرة الأولى: Computational Thinking",l2:"المحاضرة الثانية: Introduction to Computers and Java",l3:"المحاضرة الثالثة: Primitive Types, Strings, and Console I/O",l4:"المحاضرة الرابعة: Flow of Control (Branching)",l5:"المحاضرة الخامسة: Flow of Control (Loops)",l6:"المحاضرة السادسة: Method Definitions",l7:"المحاضرة السابعة: Arrays",l8:"المحاضرة الثامنة: Decomposition and Abstraction",l9:"المحاضرة التاسعة: Testing and Debugging"};
+function show(id,noscroll){
+ if(!subs[id])id="l1";
+ document.querySelectorAll(".lec").forEach(function(e){e.hidden=e.id!=="lec-"+id});
+ document.querySelectorAll(".bar nav").forEach(function(e){e.hidden=e.getAttribute("data-for")!==id});
+ document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-lec")===id)});
+ document.getElementById("sub").textContent=subs[id];
+ if(!noscroll)window.scrollTo(0,0);
+}
+function fromHash(){show((location.hash||"").replace("#",""),false)}
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-lec");try{location.hash=id}catch(e){}show(id)})});
+document.querySelectorAll(".bar nav a").forEach(function(a){a.addEventListener("click",function(ev){ev.preventDefault();var t=document.getElementById(a.getAttribute("data-go"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})})});
+window.addEventListener("hashchange",fromHash);
+fromHash();
+})();
+</script>
+</body>
+</html>
